@@ -6,7 +6,7 @@
 .about-clean h1{font:700 clamp(36px,4.3vw,60px)/1.05 var(--sans);letter-spacing:-.045em;margin:16px 0 24px;color:#F4F6F7;max-width:none}
 .ab-eight{font:600 clamp(20px,2vw,26px)/1.25 var(--sans);max-width:24ch;margin:0 0 12px}
 .ab-lede{font-size:16px;line-height:1.5;color:#CDD5DA;max-width:32ch;margin:0 0 24px}.ab-link{color:#E9A6CF!important;font-size:13px;text-underline-offset:5px}
-.ab-portraits{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:stretch}.ab-portraits figure{margin:0;min-width:0}.ab-portraits img{width:100%;height:auto;aspect-ratio:1;object-fit:cover;display:block;filter:grayscale(1)}
+.ab-portraits{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:stretch}.ab-portraits figure{margin:0;min-width:0}.ab-portraits picture{display:block}.ab-portraits img{width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;display:block}
 .ab-portraits figcaption{font-size:17px;font-weight:600;padding:12px 0 0;color:#F4F6F7}.ab-portraits figcaption span{display:block;color:#CDD5DA;font:400 11px/1.6 var(--mono);margin-top:4px}
 .about-clean .ab-label{margin:0;padding:24px 0 0;border-top:1px solid #39434A}
 .about-clean .ppl{margin:0}.about-clean .ppl-grid{margin-top:20px;gap:24px}.about-clean .pc{padding:24px}.about-clean .pc-top{display:block}.about-clean .pc-top h3{font-size:28px}.about-clean .pc-k{display:none}.about-clean .pc-who{font-size:18px;margin-top:16px;min-height:72px}.about-clean .pc-sl{margin-top:24px}.about-clean .pc-ww{font-size:13px}.about-clean .pc-chips li{font-size:10px;padding:7px 8px}
@@ -30,7 +30,7 @@ body.about-clean main .ab-k{margin:0!important}
 body.about-clean #main>.ab-hero,body.about-clean #main>.ab-flow{padding-left:24px!important;padding-right:24px!important}
 body.about-clean #main>.ab-hero{padding-top:56px!important;padding-bottom:40px!important}
 @media(max-width:899px){body.about-clean #main>.ab-hero,body.about-clean #main>.ab-flow{padding-left:20px!important;padding-right:20px!important}body.about-clean #main>.ab-hero{padding-top:28px!important;padding-bottom:28px!important}}
-/* Team pair (30 Nov): matched greyscale portraits baked by team_portraits.py; caption tied to the frame; role line reuses the field-record card kickers. */
+/* Team pair (30 Nov): matched colour portraits baked by team_portraits.py (no greyscale filter); caption tied to the frame; role line reuses the field-record card kickers. */
 body.about-clean .ab-portraits{gap:16px;align-items:start}
 body.about-clean .ab-portraits img{filter:none;background:#1B2024}
 body.about-clean .ab-portraits figcaption{margin:0;padding:12px 0 0;font:600 18px/1.2 var(--sans);letter-spacing:-.01em;color:#F4F6F7}
