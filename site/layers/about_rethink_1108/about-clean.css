@@ -30,3 +30,10 @@ body.about-clean main .ab-k{margin:0!important}
 body.about-clean #main>.ab-hero,body.about-clean #main>.ab-flow{padding-left:24px!important;padding-right:24px!important}
 body.about-clean #main>.ab-hero{padding-top:56px!important;padding-bottom:40px!important}
 @media(max-width:899px){body.about-clean #main>.ab-hero,body.about-clean #main>.ab-flow{padding-left:20px!important;padding-right:20px!important}body.about-clean #main>.ab-hero{padding-top:28px!important;padding-bottom:28px!important}}
+/* Team pair (30 Nov): matched greyscale portraits baked by team_portraits.py; caption tied to the frame; role line reuses the field-record card kickers. */
+body.about-clean .ab-portraits{gap:16px;align-items:start}
+body.about-clean .ab-portraits img{filter:none;background:#1B2024}
+body.about-clean .ab-portraits figcaption{margin:0;padding:12px 0 0;font:600 18px/1.2 var(--sans);letter-spacing:-.01em;color:#F4F6F7}
+body.about-clean .ab-portraits figcaption span{display:block;margin-top:6px;font:500 11px/1.4 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:#CDD5DA;text-wrap:balance}
+@media(max-width:479px){body.about-clean .ab-portraits figcaption{font-size:17px}body.about-clean .ab-portraits figcaption span{font-size:10px;letter-spacing:.02em}}
+@media(min-width:700px) and (max-width:1023px){body.about-clean .ab-portraits figcaption span{font-size:10px;letter-spacing:.06em}}
