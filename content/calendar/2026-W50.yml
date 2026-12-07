@@ -4,11 +4,12 @@
 # LinkedIn pair is Tuesday 8 Dec, after the date lock lifts (same lag
 # pattern as Episode 3 in W49). One @marginwars X post accompanies Episode
 # 4 at 9:00 AM PT. No X reply batches: those still need a separate Avi OK
-# and are not auto-publish items. Status is in-review; standing_permission
-# stays null until Avi approves this calendar (SP-1).
+# and are not auto-publish items. Approved by Avi in chat, Mon 7 Dec 2026
+# 8:17 AM PT: "Ok with week 50" (pt147u, SP-1). Approval note: Avi,
+# 2026-12-07 08:17 PT.
 week: 2026-W50
-status: in-review
-standing_permission: null
+status: approved
+standing_permission: SP-1
 items:
 - file: content/linkedin/personal/avi/2026-12-08-ep4.md
   schedule: '2026-12-08T08:30:00-08:00'
