@@ -9,8 +9,8 @@ function rng(seed){var a=hash(String(seed));return function(){a|=0;a=a+0x6D2B79F
 function shuffle(arr,r){arr=arr.slice();for(var i=arr.length-1;i>0;i--){var j=Math.floor(r()*(i+1));var t=arr[i];arr[i]=arr[j];arr[j]=t}return arr}
 function pick(seed,n,pool){return shuffle(pool||QB,rng(seed)).slice(0,n)}
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
-function ev(n){try{if(window.TMW_EV)window.TMW_EV(n)}catch(e){}}
-function evOnce(n){var k='tmw_game_'+n+'_'+location.pathname.replace(/[^a-z0-9]+/gi,'-');try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1')}catch(e){}ev(n)}
+function ev(n,c){try{if(window.TMW_EV)window.TMW_EV(n,c?{content:c}:undefined)}catch(e){}}
+function evOnce(n,c){var k='tmw_game_'+n+'_'+location.pathname.replace(/[^a-z0-9]+/gi,'-');try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1')}catch(e){}ev(n,c)}
 function base(){return location.protocol==='file:'?'https://review.themarginwars.pages.dev/':location.origin+location.pathname.replace(/[^/]*$/,'')}
 function liURL(path){return 'https://www.linkedin.com/sharing/share-offsite/?url='+encodeURIComponent(base()+path+(path.indexOf('?')<0?'?':'&')+'utm_source=linkedin&utm_medium=social&utm_campaign=visitor-share&utm_content='+path.replace(/[^a-z0-9]+/gi,'-'))}
 window.MW={ptDate:ptDate,pick:pick,hash:hash,liURL:liURL,get:get,set:set,dealRange:dealRange};
@@ -19,12 +19,12 @@ function runQs(el,qs,seed,opt,done){
   var i=0,score=0,marks=[],timer=null;
   function show(){
     if(i>=qs.length){clearInterval(timer);return done(score,marks)}
-    var q=qs[i],r=rng(seed+':'+q.id),ord=shuffle([0,1,2,3],r),t=opt.time||0,left=t;
-    el.innerHTML='<p class="gq-n">Question '+(i+1)+' of '+qs.length+(t?' · <span class="gq-t" aria-live="off">'+t+'s</span>':'')+'</p><h3 aria-level="2" class="gq-q">'+esc(q.q)+'</h3><div class="gq-o">'+ord.map(function(k){return '<button type="button" data-k="'+k+'">'+esc(q.options[k])+'</button>'}).join('')+'</div><div class="gq-f" aria-live="polite"></div>';
+    var q=qs[i],r=rng(seed+':'+q.id),ord=shuffle([0,1,2,3],r),t=(opt.firstFree&&i===0)?0:(opt.time||0),left=t;
+    el.innerHTML='<p class="gq-n">Question '+((opt.offset||0)+i+1)+' of '+(opt.total||qs.length)+(t?' · <span class="gq-t" aria-live="off">'+t+'s</span>':'')+'</p><h3 aria-level="2" class="gq-q">'+esc(q.q)+'</h3><div class="gq-o">'+ord.map(function(k){return '<button type="button" data-k="'+k+'">'+esc(q.options[k])+'</button>'}).join('')+'</div><div class="gq-f" aria-live="polite"></div>';
     function answer(k){
-      clearInterval(timer);var ok=k===q.a;if(ok)score++;marks.push(ok);
+      clearInterval(timer);var ok=k===q.a;if(ok)score++;marks.push(ok);if(opt.onAnswer)opt.onAnswer(q,k);
       [].forEach.call(el.querySelectorAll('.gq-o button'),function(b){b.disabled=true;var bk=+b.dataset.k;if(bk===q.a)b.className='ok';else if(bk===k)b.className='no'});
-      $('.gq-f',el).innerHTML='<p><b>'+(ok?'✓ Correct.':(k<0?'⏱ Time.':'✗ Not quite.'))+'</b> '+esc(q.options[q.a])+'. Source: <a href="'+esc(q.source)+'" target="_blank" rel="noopener">'+esc(q.source.replace(/^https?:\/\/(www\.)?/,'').split('/')[0])+'</a></p><button type="button" class="btn gq-next">'+(i+1<qs.length?'Next':'See result')+'</button>';
+      $('.gq-f',el).innerHTML='<p><b>'+(ok?'✓ Correct.':(k<0?'⏱ Time.':'✗ Not quite.'))+'</b> '+esc(q.options[q.a])+'. Source: <a href="'+esc(q.source)+'" target="_blank" rel="noopener">'+esc(q.source.replace(/^https?:\/\/(www\.)?/,'').split('/')[0])+'</a></p><button type="button" class="btn gq-next">'+(i+1<qs.length||opt.more?'Next':'See result')+'</button>';
       $('.gq-next',el).focus();$('.gq-next',el).onclick=function(){i++;show()};
     }
     [].forEach.call(el.querySelectorAll('.gq-o button'),function(b){b.onclick=function(){answer(+b.dataset.k)}});
@@ -99,18 +99,25 @@ function deal2(el,done){var R=dealRange(),D=DEAL2,bl=R.pt+D.a*D.am+D.b*D.bm,f=fu
   el.innerHTML='<p class="fine"><b>ILLUSTRATIVE.</b> Fictional merchant and fictional quotes, built for practice. Not real pricing from any provider.</p><p>Same $400M merchant as Price the Deal, now split across two acquirers. Acquirer A routes '+D.a*100+'% of volume at pass-through + '+f(D.am)+'. Acquirer B routes '+D.b*100+'% at pass-through + '+f(D.bm)+'. Pass-through (interchange + scheme) is '+f(R.pt)+'. What is the blended all-in rate?</p><p><label>Your answer (%) <input id="d2v" type="number" step="0.01" inputmode="decimal"></label> <button type="button" class="btn" id="d2go">Lock it in</button></p><div id="d2o" aria-live="polite"></div>';
   $('#d2go').onclick=function(){var v=parseFloat($('#d2v').value)/100;if(isNaN(v))return;this.disabled=true;var ok=Math.abs(v-bl)<=0.0003;
     $('#d2o').innerHTML='<p><b>'+(ok?'Correct.':'Not quite.')+'</b> Blended = '+f(R.pt)+' + ('+D.a+' × '+f(D.am)+') + ('+D.b+' × '+f(D.bm)+') = <b>'+f(bl)+'</b>. Moving share to the cheaper acquirer is the reserve you hold back for the right moment.</p>';done(ok?1:0,1)}}
+function ctaEnd(n){var o=$('#epout'),h=o&&$('h3',o);if(!h)return;h.insertAdjacentHTML('afterend','<p class="gf-cta"><a class="btn nm-inline gf-cta-a" data-mk-content="ep'+n+'-game-end" href="contact.html?topic=teardown#contact-form">Bring one number: book a Teardown.</a></p>');try{o.scrollIntoView({block:'nearest',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})}catch(e){}}
 function ep(el){
-  var n=+el.dataset.ep,ids=el.dataset.qs.split(','),qs=QB.filter(function(q){return ids.indexOf(q.id)>=0}),need=+el.dataset.need,prev=n>1&&!get('ep'+(n-1),null)&&!(/preview/.test(location.search)&&(/^(review\.themarginwars\.pages\.dev|([a-z0-9-]+\.)?themarginwars-dev\.pages\.dev|localhost|127\.0\.0\.1)$/.test(location.hostname)));
+  var n=+el.dataset.ep,ids=el.dataset.qs.split(','),qs=QB.filter(function(q){return ids.indexOf(q.id)>=0}),need=+el.dataset.need,prev=!!el.dataset.gate&&n>1&&!get('ep'+(n-1),null)&&!(/preview/.test(location.search)&&(/^(review\.themarginwars\.pages\.dev|([a-z0-9-]+\.)?themarginwars-dev\.pages\.dev|localhost|127\.0\.0\.1)$/.test(location.hostname)));
   var title=el.dataset.title,rank=el.dataset.rank;
   var op=el.dataset.open&&Date.now()<Date.parse(el.dataset.open)&&!(/preview/.test(location.search)&&(/^(review\.themarginwars\.pages\.dev|([a-z0-9-]+\.)?themarginwars-dev\.pages\.dev|localhost|127\.0\.0\.1)$/.test(location.hostname)));if(op){el.innerHTML='<p class="lock">🔒 This episode opens in <b data-drop="'+el.dataset.open+'">soon</b>. Play the <a href="daily.html" style="display:inline-flex;align-items:center;min-height:44px;min-width:44px;padding:0 4px">Daily</a> while you wait.</p>';countdown(el.querySelector('[data-drop]'));return}
   if(prev){el.innerHTML='<p class="lock">🔒 Clear Episode '+(n-1)+' first. <a href="ep'+(n-1)+'.html" style="display:inline-flex;align-items:center;min-height:44px;min-width:44px;padding:0 4px">Go to Episode '+(n-1)+'</a></p>';return}
   function win(s,tot){var ok=s>=need;if(ok)set('ep'+n,{s:s,rank:rank});evOnce('game_complete');if(ok)evOnce('game_rank');
-    $('#epout').innerHTML=ok?'<div class="ins" aria-hidden="true">'+Array(n+1).join('<i></i>')+'</div><h3 aria-level="2">Episode cleared. Rank: '+esc(rank)+'</h3>'+shareBox('I cleared Episode '+n+': '+title+' in The Margin Wars, Season 1.\nRank: '+rank,'ep'+n+'.html?ref=share-li','I cleared Episode '+n+': '+title,'The Margin Wars, Season 1 · Rank: '+rank)+'<div class="cliff">'+$('#cliff').innerHTML+'</div>':'<h3 aria-level="2">'+s+'/'+tot+'. You need '+need+' to clear.</h3><button type="button" class="btn" onclick="location.reload()">Regroup and retry</button>'}
-  var to={untimed:function(){return true}};if(el.dataset.time){var u=document.createElement('p');u.innerHTML='<label><input type="checkbox" id="eput"> Play untimed</label>';el.parentNode.insertBefore(u,el);to={time:+el.dataset.time,untimed:function(){var c=$('#eput');return c&&c.checked}}}
+    $('#epout').innerHTML=ok?'<div class="ins" aria-hidden="true">'+Array(n+1).join('<i></i>')+'</div><h3 aria-level="2">Episode cleared. Rank: '+esc(rank)+'</h3>'+shareBox('I cleared Episode '+n+': '+title+' in The Margin Wars, Season 1.\nRank: '+rank,'ep'+n+'.html?ref=share-li','I cleared Episode '+n+': '+title,'The Margin Wars, Season 1 · Rank: '+rank)+'<div class="cliff">'+$('#cliff').innerHTML+'</div>':'<h3 aria-level="2">'+s+'/'+tot+'. You need '+need+' to clear.</h3><button type="button" class="btn" onclick="location.reload()">Regroup and retry</button>';ctaEnd(n)}
+  var asked=0,oa=function(q,k){if(asked||k<0)return;asked=1;evOnce('game_first_answer',q.id)};
+  var to={untimed:function(){return true},onAnswer:oa};if(el.dataset.time){var u=document.createElement('p');u.className='gf-untimed';u.innerHTML='<label><input type="checkbox" id="eput"> Play untimed</label>';el.parentNode.insertBefore(u,el);to={time:+el.dataset.time,firstFree:true,onAnswer:oa,untimed:function(){var c=$('#eput');return c&&c.checked}}}
+  function opts(o){var r={};for(var k in to)r[k]=to[k];for(k in o)r[k]=o[k];return r}
   evOnce('game_start');
-  if(el.dataset.deal2){deal2(el,function(f,t){var b=document.createElement('div');el.appendChild(b);b.innerHTML='<h3 aria-level="2">Now the briefing questions</h3><div id="eq"></div>';runQs($('#eq'),qs,'ep'+n,to,function(s){win(s+f,qs.length+t)})});return}
-  if(el.dataset.leak){leak(el,{ep:1,done:function(f,t){var b=document.createElement('div');el.appendChild(b);setTimeout(function(){b.innerHTML='<h3 aria-level="2">Now the briefing questions</h3><div id="eq"></div>';runQs($('#eq'),qs,'ep'+n,{untimed:function(){return true}},function(s){win(s+f,qs.length+t)})},50)}})}
-  else runQs(el,qs,'ep'+n,to,win);
+  if(!(el.dataset.deal2||el.dataset.leak)){runQs(el,qs,'ep'+n,to,function(sc,m){win(sc,m.length)});return}
+  /* Question 1 first, then this episode's own mini-game, then the remaining questions. Same questions, same pass mark. */
+  var rest=qs.slice(1);
+  runQs(el,qs.slice(0,1),'ep'+n,opts({total:qs.length,offset:0,more:true}),function(s0){
+    function more(f,t){var b=document.createElement('div');el.appendChild(b);setTimeout(function(){b.innerHTML='<h3 aria-level="2">Now the briefing questions</h3><div id="eq"></div>';runQs($('#eq'),rest,'ep'+n,opts({total:qs.length,offset:1}),function(s){win(s0+s+f,qs.length+t)})},50)}
+    if(el.dataset.deal2)deal2(el,more);else leak(el,{ep:1,done:more});
+  });
 }
 function hub(){[].forEach.call(document.querySelectorAll('[data-epst]'),function(e){var v=get('ep'+e.dataset.epst,null);if(v)e.textContent='Cleared · '+v.rank});var st=get('streak',null),s=$('#hubstreak');if(s&&st)s.textContent='Daily streak: '+st.n}
 document.addEventListener('DOMContentLoaded',function(){

@@ -7,7 +7,7 @@ let n = 0;
 const t = async (name, fn) => { await fn(); n++; };
 
 await t("game events are accepted client events and not form events", () => {
-  for (const ev of ["game_start", "game_complete", "game_rank"]) {
+  for (const ev of ["game_start", "game_first_answer", "game_complete", "game_rank"]) {
     assert.equal(GAME_EVENTS.has(ev), true, ev);
     assert.equal(CLIENT_EVENTS.has(ev), true, ev);
     assert.equal(FORM_EVENTS.has(ev), false, ev);
@@ -89,9 +89,10 @@ await t("count stores game_start and game_rank against the episode page and cont
   assert.equal(await count({ CONTACT_DB: db }, "game_start", d), true);
   assert.equal(await count({ CONTACT_DB: db }, "game_complete", d), true);
   assert.equal(await count({ CONTACT_DB: db }, "game_rank", d), true);
+  assert.equal(await count({ CONTACT_DB: db }, "game_first_answer", { ...d, content: "fx01" }), true);
   assert.equal(await count({ CONTACT_DB: db }, "not_an_event", d), false);
   const events = [...db.daily.values()].map((r) => r.event).sort();
-  assert.deepEqual(events, ["game_complete", "game_rank", "game_start"]);
+  assert.deepEqual(events, ["game_complete", "game_first_answer", "game_rank", "game_start"]);
   assert.equal([...db.daily.values()][0].page, "/ep2");
   assert.equal([...db.content.values()][0].content, "personal-carousel-ep2");
 });
@@ -109,6 +110,7 @@ await t("report is unauthorized without a matching token and lists game rates", 
   await count({ CONTACT_DB: db }, "game_start", d);
   await count({ CONTACT_DB: db }, "game_complete", d);
   await count({ CONTACT_DB: db }, "game_rank", d);
+  await count({ CONTACT_DB: db }, "game_first_answer", { ...d, content: "fx01" });
   const denied = await onRequestGet({ request: new Request("https://themarginwars.com/api/mk/report"), env: { CONTACT_DB: db, MK_REPORT_TOKEN: auth } });
   assert.equal(denied.status, 401);
   const today = new Date().toISOString().slice(0, 10);
@@ -119,6 +121,8 @@ await t("report is unauthorized without a matching token and lists game rates", 
   assert.equal(body.totals.games.game_complete, 1);
   assert.equal(body.totals.games.game_rank, 1);
   assert.equal(body.totals.game_completion_rate, 0.5);
+  assert.equal(body.totals.games.game_first_answer, 1);
+  assert.equal(body.totals.first_answer_rate, 0.5);
   assert.equal(body.totals.cta.game_start, undefined);
   const page = body.by_page.find((r) => r.page === "/ep2");
   assert.equal(page.games.game_rank, 1);
