@@ -1,0 +1,33 @@
+# Week 50 (Mon 7 Dec - Sun 13 Dec 2026). Personal-first: personal posts at
+# 8:30 AM PT, company page reshares at 9:30 AM PT. Episode 4, Forced March,
+# unlocks Mon 7 Dec 2026 9:00 AM PT (site/src/ep4.html data-open); the
+# LinkedIn pair is Tuesday 8 Dec, after the date lock lifts (same lag
+# pattern as Episode 3 in W49). One @marginwars X post accompanies Episode
+# 4 at 9:00 AM PT. No X reply batches: those still need a separate Avi OK
+# and are not auto-publish items. Status is in-review; standing_permission
+# stays null until Avi approves this calendar (SP-1).
+week: 2026-W50
+status: in-review
+standing_permission: null
+items:
+- file: content/linkedin/personal/avi/2026-12-08-ep4.md
+  schedule: '2026-12-08T08:30:00-08:00'
+  channel: linkedin-personal
+- file: content/linkedin/company/2026-12-08-ep4.md
+  schedule: '2026-12-08T09:30:00-08:00'
+  channel: linkedin-company
+- file: content/x/2026-12-08-ep4.md
+  schedule: '2026-12-08T09:00:00-08:00'
+  channel: x
+- file: content/linkedin/personal/avi/2026-12-09-thought-settle.md
+  schedule: '2026-12-09T08:30:00-08:00'
+  channel: linkedin-personal
+- file: content/linkedin/company/2026-12-09-thought-settle.md
+  schedule: '2026-12-09T09:30:00-08:00'
+  channel: linkedin-company
+- file: content/linkedin/personal/avi/2026-12-11-teardown.md
+  schedule: '2026-12-11T08:30:00-08:00'
+  channel: linkedin-personal
+- file: content/linkedin/company/2026-12-11-teardown.md
+  schedule: '2026-12-11T09:30:00-08:00'
+  channel: linkedin-company
