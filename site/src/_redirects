@@ -9,3 +9,7 @@
 /routing https://themarginwars.com/advisory?utm_source=x&utm_medium=social&utm_campaign=2026-11-launch&utm_content=thu-routing 302
 /teardown-li https://themarginwars.com/contact?topic=teardown&utm_source=linkedin&utm_medium=social&utm_campaign=2026-11-launch&utm_content=company-fri-teardown 302
 /teardown-x https://themarginwars.com/contact?topic=teardown&utm_source=x&utm_medium=social&utm_campaign=2026-11-launch&utm_content=fri-teardown 302
+
+# LinkedIn profile Featured item 3 (302: the UTM-tagged destination can change).
+/briefing /contact?topic=briefing&utm_source=linkedin&utm_medium=profile&utm_campaign=always-on-featured&utm_content=featured-briefing#contact-form 302
+/briefing/ /contact?topic=briefing&utm_source=linkedin&utm_medium=profile&utm_campaign=always-on-featured&utm_content=featured-briefing#contact-form 302
