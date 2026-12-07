@@ -1,11 +1,11 @@
 4a8ff8f4c4825cb1aa5cb63eba92ca3a  ./404.html
 5b62f132c866b7d32bcca0d9d1b3fb50  ./_headers
 35b6ebb298e00beca9d7e53dd8c1187a  ./_redirects
-cfab637af5232a9343abe5b6ee565203  ./about.html
+2448aafe769b98dac0129b665ab74f16  ./about.html
 fc53fb3dad390fd4865de6f6ec1cce25  ./advisory.html
 1ccd22867bef8d5906d27032b9b232ee  ./apple-touch-icon.png
 d12c64c620d3eb03dc9cdbb58bcc0fae  ./arcade.html
-5fe90d37ed39d91352b66fdc7ac17cc0  ./assets/about-clean.css
+d4d88699123976533ff94818da6ded60  ./assets/about-clean.css
 c55d731da7cb085682fee5fa6051d483  ./assets/about-palette.css
 2ce9f4c21484a2f604a4b549bcb4307f  ./assets/about-spectrum.css
 1e8b49ad8a4713bba6c7e56e792926f8  ./assets/arcade-fx.js
@@ -15,7 +15,6 @@ c55d731da7cb085682fee5fa6051d483  ./assets/about-palette.css
 0c486c91015c339846e81898ece7dd55  ./assets/b/0c486c91015c.css
 204ebaa306433da68c7b4538e7bfe67d  ./assets/b/204ebaa30643.css
 3d9c22331319560ca4587cd17dcc4d4c  ./assets/b/3d9c22331319.css
-4305cca1b81cc4114acd3e115d40b172  ./assets/b/4305cca1b81c.css
 5be111347d44873f4c1ea9d2b27469d2  ./assets/b/5be111347d44.css
 5c166327cce11b1d5dff8515eafa779e  ./assets/b/5c166327cce1.css
 6487ab643db4c134cb36131f582cad9d  ./assets/b/6487ab643db4.css
@@ -37,6 +36,7 @@ d1d3037072785b42790faec6906db0f7  ./assets/b/d1d303707278.css
 dc12c05d676bd775e281a00ec9e1894c  ./assets/b/dc12c05d676b.css
 de03b4799e4d35443a27fe7a91c91a7e  ./assets/b/de03b4799e4d.css
 e440d2645f10dc3de9221e8c8bd17d15  ./assets/b/e440d2645f10.css
+f1eaf380a126eb371bc5a9c942bd153d  ./assets/b/f1eaf380a126.css
 f54f91845b6643927a26359aa09f7439  ./assets/b/f54f91845b66.css
 f84fcb0460356b28a4bd6afc3ae02576  ./assets/b/f84fcb046035.css
 241e638fbc786201eb3f9de45ae184dc  ./assets/brand/icon-512.png

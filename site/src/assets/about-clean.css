@@ -31,7 +31,7 @@ body.about-clean #main>.ab-hero,body.about-clean #main>.ab-flow{padding-left:24p
 body.about-clean #main>.ab-hero{padding-top:56px!important;padding-bottom:40px!important}
 @media(max-width:899px){body.about-clean #main>.ab-hero,body.about-clean #main>.ab-flow{padding-left:20px!important;padding-right:20px!important}body.about-clean #main>.ab-hero{padding-top:28px!important;padding-bottom:28px!important}}
 /* Team pair (30 Nov): matched colour portraits baked by team_portraits.py (no greyscale filter); caption tied to the frame; role line reuses the field-record card kickers. */
-body.about-clean .ab-portraits{gap:16px;align-items:start}
+body.about-clean .ab-portraits{gap:16px;align-items:stretch}
 body.about-clean .ab-portraits img{filter:none;background:#1B2024}
 body.about-clean .ab-portraits figcaption{margin:0;padding:12px 0 0;font:600 18px/1.2 var(--sans);letter-spacing:-.01em;color:#F4F6F7}
 body.about-clean .ab-portraits figcaption span{display:block;margin-top:6px;font:500 11px/1.4 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:#CDD5DA;text-wrap:balance}
