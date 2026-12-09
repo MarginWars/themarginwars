@@ -17,6 +17,7 @@
  window.TMW_ATTR=function(){return {first:st.first||null,last:st.last||null}};
  function send(e,extra){if(!ON)return;var o={e:e,p:location.pathname,a:window.TMW_ATTR()};
   if(extra&&extra.content)o.c=String(extra.content).slice(0,100);
+  else if(/^form_(view|start|error|submit)$/.test(e)){var sl='';try{sl=S&&S.getItem('tmw_slot')||''}catch(x){}if(sl)o.c=sl} /* contact-form funnel after an episode-end CTA: carries that CTA slot */
   var b=JSON.stringify(o);
   try{if(navigator.sendBeacon&&navigator.sendBeacon('/api/ev',new Blob([b],{type:'text/plain'})))return}catch(x){}
   try{fetch('/api/ev',{method:'POST',body:b,keepalive:true,headers:{'content-type':'text/plain'}})}catch(x){}}
@@ -26,6 +27,7 @@
   try{u=new URL(h,location.href)}catch(x){return}
   var slot=a.getAttribute('data-mk-content')||'';try{if(!slot)slot=u.searchParams.get('utm_content')||''}catch(x){}
   var extra=slot?{content:slot}:undefined;
+  if(/-game-end$/.test(slot)&&S)try{S.setItem('tmw_slot',slot.slice(0,100))}catch(x){}
   if(/(^|\.)substack\.com$/.test(u.hostname))send('out_substack',extra);
   else if(/(^|\.)linkedin\.com$/.test(u.hostname)&&!a.closest('.mws'))send('out_linkedin',extra);
   else if(u.hostname===H&&/^\/contact(\.html)?$/.test(u.pathname))send(/topic=briefing/i.test(u.search)?'cta_briefing':'cta_contact',extra);

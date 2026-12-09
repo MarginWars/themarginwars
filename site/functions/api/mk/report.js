@@ -15,9 +15,9 @@ function roll(rows, keyf) {
     else o.cta[r.event] = (o.cta[r.event] || 0) + r.n;
   }
   return [...m.values()].map(o => {
-    const starts = o.games.game_start || 0, completes = o.games.game_complete || 0;
+    const starts = o.games.game_start || 0, completes = o.games.game_complete || 0, firsts = o.games.game_first_answer || 0;
     const views = o.funnel.form_view || 0, submits = o.funnel.form_submit || 0;
-    return { ...o, conversion_rate: o.visits ? +(o.conversions / o.visits).toFixed(4) : null, game_completion_rate: starts ? +(completes / starts).toFixed(4) : null, form_submit_rate: views ? +(submits / views).toFixed(4) : null };
+    return { ...o, conversion_rate: o.visits ? +(o.conversions / o.visits).toFixed(4) : null, game_completion_rate: starts ? +(completes / starts).toFixed(4) : null, first_answer_rate: starts ? +(firsts / starts).toFixed(4) : null, form_submit_rate: views ? +(submits / views).toFixed(4) : null };
   });
 }
 export async function onRequestGet({ request, env }) {
@@ -37,13 +37,13 @@ export async function onRequestGet({ request, env }) {
   const by_day_campaign = roll(rows, r => ({ id: r.day + "|" + r.campaign, cols: { day: r.day, campaign: r.campaign } }));
   return J({
     ok: true, env: String(env.SITE_ENV || "production"), generated_at: new Date().toISOString(), from, to, timezone: "UTC", include_qa: qa,
-    definitions: { visits: "first page view per browser session (sessionStorage), last-touch attributed", conversions: "stored form submissions: " + [...FORM_EVENTS].join(", "), conversion_rate: "conversions / visits", games: "cookieless episode events, once per browser session per page: " + [...GAME_EVENTS].join(", "), game_completion_rate: "game_complete / game_start; game_rank is a clear (rank-up)", funnel: "cookieless contact-form events, once per browser session per page: " + [...FUNNEL_EVENTS].join(", "), form_submit_rate: "form_submit / form_view" },
+    definitions: { visits: "first page view per browser session (sessionStorage), last-touch attributed", conversions: "stored form submissions: " + [...FORM_EVENTS].join(", "), conversion_rate: "conversions / visits", games: "cookieless episode events, once per browser session per page: " + [...GAME_EVENTS].join(", "), game_completion_rate: "game_complete / game_start; game_rank is a clear (rank-up)", first_answer_rate: "game_first_answer / game_start (game_first_answer content = the question id answered first)", funnel: "cookieless contact-form events, once per browser session per page: " + [...FUNNEL_EVENTS].join(", "), form_submit_rate: "form_submit / form_view" },
     by_day_campaign,
     by_campaign: roll(rows, r => ({ id: r.campaign, cols: { campaign: r.campaign } })),
     by_page: roll(rows, r => ({ id: r.page, cols: { page: r.page } })),
     by_content: roll(crows, r => ({ id: r.campaign + "|" + r.content, cols: { campaign: r.campaign, content: r.content } })),
     by_source: roll(rows, r => ({ id: r.source + "|" + r.medium, cols: { source: r.source, medium: r.medium } })),
-    totals: roll(rows, () => ({ id: "all", cols: {} }))[0] || { visits: 0, conversions: 0, by_form: {}, cta: {}, games: {}, funnel: {}, conversion_rate: null, game_completion_rate: null, form_submit_rate: null }
+    totals: roll(rows, () => ({ id: "all", cols: {} }))[0] || { visits: 0, conversions: 0, by_form: {}, cta: {}, games: {}, funnel: {}, conversion_rate: null, game_completion_rate: null, first_answer_rate: null, form_submit_rate: null }
   });
 }
 const no = () => J({ ok: false, error: "Method not allowed" }, 405);

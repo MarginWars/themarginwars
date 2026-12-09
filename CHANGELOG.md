@@ -6,6 +6,14 @@ All notable changes. Format: Keep a Changelog; dates in Pacific Time.
 
 ### Added
 
+- Game-first episode pages: `/ep1` to `/ep9` open with the playable first question of the episode's own game under a
+  compact title band (intro, countdown and historical note move below the game). Episodes 2, 3, 5 and 6 play question 1
+  first, then their Spot the Leak or Pricing step, then the remaining questions (same questions, same pass mark). Every
+  game ends with "Bring one number: book a Teardown." linking to the Margin Teardown contact topic. New cookieless event
+  `game_first_answer` (content = question id), `first_answer_rate` in `/api/mk/report`, and the episode-end CTA slot
+  (`ep<N>-game-end`) carried onto the contact-form funnel events. The "clear the previous episode first" lock is now
+  opt-in. Timed episodes (4 and 9) leave question 1 untimed. Dev only until Avi approves production.
+
 - Contact and Briefing forms emit cookieless `form_view`, `form_start`, `form_error` and `form_submit`
   events through `/api/ev` (once per browser session per page; no IP, visitor id or form values).
   `/api/mk/report` adds a `funnel` rollup and `form_submit_rate` (`form_submit / form_view`).

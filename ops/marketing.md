@@ -22,7 +22,8 @@ Per-post counts: `mk_daily_content` has the same counters plus `content` (the `u
 | `cta_contact` | `/api/ev` | click on any link to /contact |
 | `cta_briefing` | `/api/ev` | click on a Briefing invitation link (`/contact?topic=briefing`). Home placements: `index-top-briefing` (strip above the hero) and `index-hero-briefing` (existing hero button), via `data-mk-content` / the link's `utm_content`. |
 | `out_substack`, `out_linkedin` | `/api/ev` | outbound click |
-| `game_start` | `/api/ev` | Season 1 episode play begins (not locked). Once per browser session per page. |
+| `game_start` | `/api/ev` | Season 1 episode game is shown unlocked (7 Dec 2026: the first question is now on screen at page load, so this is an impression, not an interaction). Once per browser session per page. |
+| `game_first_answer` | `/api/ev` | Visitor answers the first question (a timeout does not count). `content` = the question id answered first (`ic01` on `/ep1`, `fx01` on `/ep3`). Once per browser session per page. Start rate = `game_first_answer / game_start` (`first_answer_rate` in the report), or `game_first_answer / visits` per page. |
 | `game_complete` | `/api/ev` | Player finishes every question in the episode, whether or not they cleared. Once per session per page. |
 | `game_rank` | `/api/ev` | Player clears the episode and ranks up (Ep1 Recruit = 4 of 5; Ep2 Line Sergeant = 5 of 6). Once per session per page. Rank name is implied by the page (`/ep1`, `/ep2`). |
 | `form_view` | `/api/ev` | Contact form is on screen. Once per browser session per page. |
@@ -33,6 +34,15 @@ Per-post counts: `mk_daily_content` has the same counters plus `content` (the `u
 | `form_escalation` | `/api/escalate` | stored escalation |
 
 Bots (UA match) are dropped; `/api/ev` is rate limited per IP. Test submissions are not counted unless tagged with a `qa-*` campaign; `qa-*` rows are hidden from the report by default.
+
+### Game-first episode pages (7 Dec 2026)
+
+`/ep1` to `/ep9` open with the first question of that episode's own game. The end of every game (cleared or not) shows one CTA, **"Bring one number: book a Teardown."**, linking to `contact.html?topic=teardown#contact-form` (the existing Margin Teardown topic; the form heading reads "Book a Teardown").
+
+- The CTA is an internal link, so it carries no `utm_*` (that would replace the visitor's last-touch source). Its slot is `data-mk-content="ep<N>-game-end"`, which `mk.js` records on the `cta_contact` click as `content`.
+- After that click, `mk.js` holds the slot in `sessionStorage` (`tmw_slot`) and attaches it as `content` to the client-side `form_view`, `form_start`, `form_error` and `form_submit` events, so `by_content` shows episode-end CTA to form start per episode. The stored-submission counters (`form_contact`, `form_briefing`) are unchanged.
+- Funnel for one episode in `by_content` / `by_page`: `game_start` (shown) > `game_first_answer` (content = question) > `game_complete` > `game_rank` (cleared) > `cta_contact` (`ep<N>-game-end`) > `form_start` (`ep<N>-game-end`).
+- Episode gating: the "clear the previous episode first" lock is now opt-in (`data-gate` on the game section); the opens-on date lock is unchanged.
 
 ## 3. Link registry and tagging convention
 
