@@ -27,7 +27,7 @@
   try{u=new URL(h,location.href)}catch(x){return}
   var slot=a.getAttribute('data-mk-content')||'';try{if(!slot)slot=u.searchParams.get('utm_content')||''}catch(x){}
   var extra=slot?{content:slot}:undefined;
-  if(/-game-end$/.test(slot)&&S)try{S.setItem('tmw_slot',slot.slice(0,100))}catch(x){}
+  if(/-(game-end|end-briefing|end-teardown)$/.test(slot)&&S)try{S.setItem('tmw_slot',slot.slice(0,100))}catch(x){}
   if(/(^|\.)substack\.com$/.test(u.hostname))send('out_substack',extra);
   else if(/(^|\.)linkedin\.com$/.test(u.hostname)&&!a.closest('.mws'))send('out_linkedin',extra);
   else if(u.hostname===H&&/^\/contact(\.html)?$/.test(u.pathname))send(/topic=briefing/i.test(u.search)?'cta_briefing':'cta_contact',extra);
