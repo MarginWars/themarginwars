@@ -3,8 +3,9 @@ id: li-personal-2026-12-16-thought-network-tokens
 channel: linkedin-personal
 kind: post
 schedule: '2026-12-16T08:30:00-08:00'
-status: in-review
-status_note: 'Drafted for Avi review, Sun 13 Dec 2026. Not approved. Do not publish until the W51 calendar is approved (SP-1). Personal-first: company page reshares about an hour later. Do not tag anyone.'
+status: approved
+standing_permission: SP-1
+status_note: 'Approved by Avi in chat, Mon 14 Dec 2026 7:57 AM PT: "Approve W51 Tuesday and Wednesday, drop the Friday Teardown", confirmed by his "Merge" at 10:40 AM PT (SP-1). Approval note: Avi, 2026-12-14 07:57 PT (Tue/Wed) and 10:40 PT (Merge). Personal-first: company page reshares about an hour later. Do not tag anyone.'
 owner: content-studio
 sources:
 - publications/briefing/issue-02-network-tokens.md
