@@ -26,3 +26,20 @@ html body.nm[class*="pg-ep"] .gf-cta-a:not(#\#):not(#\#){display:inline-flex;ali
 html body.nm[class*="pg-ep"] .gf-cta-a:not(#\#):not(#\#):hover{background:#8A1A61!important;border-color:#8A1A61!important}
 html body.nm[class*="pg-ep"] .gf-cta-a:not(#\#):not(#\#):focus-visible{outline:3px solid #111417;outline-offset:3px}
 @media (max-width:480px){html body.nm[class*="pg-ep"] .gf-cta-a:not(#\#):not(#\#){display:flex;width:100%}}
+/* ep5 end: the Briefing invite. Always on the page (win, lose, before answering, returning visitors); sits after the result and cliffhanger, before Next. */
+html body.nm[class*="pg-ep"] .ep-brief:not(#\#):not(#\#){margin:64px 0 20px!important;padding:20px 16px!important;box-sizing:border-box;background:#fff!important;color:#111417;border:1px solid #C7CFD3!important;border-radius:6px;text-align:left;min-height:0!important}
+@media(min-width:768px){html body.nm[class*="pg-ep"] .ep-brief:not(#\#):not(#\#){margin-top:96px!important;padding:28px 32px!important}}
+@media(min-width:1280px){html body.nm[class*="pg-ep"] .ep-brief:not(#\#):not(#\#){margin-top:120px!important}}
+html body.nm[class*="pg-ep"] .ep-brief>:first-child{margin-top:0!important}
+html body.nm[class*="pg-ep"] .ep-brief>:last-child{margin-bottom:0!important}
+html body.nm[class*="pg-ep"] .ep-brief .eyebrow{color:#4A555B!important;padding:0!important;margin:0 0 6px!important}
+html body.nm[class*="pg-ep"] .ep-brief h2:not(#\#):not(#\#){margin:4px 0 16px!important;padding:0!important;border:0!important;color:#111417;font-size:clamp(22px,3vw,30px);line-height:1.15;letter-spacing:-.01em}
+html body.nm[class*="pg-ep"] .ep-brief h2::before,html body.nm[class*="pg-ep"] .ep-brief h2::after{content:none!important}
+html body.nm[class*="pg-ep"] .ep-brief p{color:#111417;margin:0 0 14px;max-width:60ch}
+html body.nm[class*="pg-ep"] .ep-brief .ep-brief-cta{margin:16px 0 12px}
+html body.nm[class*="pg-ep"] .ep-brief-a:not(#\#):not(#\#){display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:12px 22px;text-align:center;line-height:1.25;max-width:100%;box-sizing:border-box;border-radius:999px!important;font-weight:800;text-decoration:none!important}
+html body.nm[class*="pg-ep"] .ep-brief-a:not(#\#):not(#\#):focus-visible{outline:3px solid #111417;outline-offset:3px}
+html body.nm[class*="pg-ep"] .ep-brief .ep-brief-alt{margin:0;font-size:14px;color:#4A555B}
+html body.nm[class*="pg-ep"] .ep-brief .ep-brief-alt a{display:inline-block;min-height:24px;color:#8A1A61!important}
+@media (max-width:480px){html body.nm[class*="pg-ep"] .ep-brief-a:not(#\#):not(#\#){display:flex;width:100%}}
+@media(min-width:768px){html body.nm[class*="pg-ep"] .ep-brief h2:not(#\#):not(#\#){margin-bottom:24px!important}}
