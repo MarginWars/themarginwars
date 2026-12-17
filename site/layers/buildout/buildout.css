@@ -69,3 +69,19 @@ html body a.brand[data-logo="current"]{border-left:3px solid #B5237F;padding-lef
 footer .foot-tag{font:400 13px/1.5 'Martian Mono',ui-monospace,monospace;letter-spacing:.01em;margin-bottom:12px}
 /* assistant escalation: human check slot */
 .sold form.esc .ts:empty{display:none}.sold form.esc .ts{margin:8px 0 4px;min-height:65px}
+/* 7 topics (Fractional payments role added 17 Dec 2026): the last option spans the row so no grid row is left with an orphan */
+form.cform .wk-opts>.wk-opt:last-child:nth-child(3n+1){grid-column:1/-1}
+@media(max-width:900px){form.cform .wk-opts>.wk-opt:last-child:nth-child(3n+1){grid-column:auto}form.cform .wk-opts>.wk-opt:last-child:nth-child(odd){grid-column:1/-1}}
+@media(max-width:480px){form.cform .wk-opts>.wk-opt:last-child{grid-column:auto}}
+
+/* Desktop header (>=1100px): keep brand, 9 nav links, and CTA on a single row with >=8px target gaps */
+@media(min-width:1100px){
+  html body.nm header{flex-wrap:nowrap!important;gap:12px!important}
+  html body.nm header>.brand{white-space:nowrap;flex:0 0 auto}
+  html body.nm header>nav{flex:1 1 auto;min-width:0;display:flex;flex-wrap:nowrap!important;justify-content:center;gap:8px!important}
+  html body.nm header>nav a{padding-left:5px!important;padding-right:5px!important;white-space:nowrap;flex:0 0 auto}
+  html body.nm header>nav a[aria-current]{background-position:left 5px bottom 0!important;background-size:calc(100% - 10px) 3px!important}
+  html body.nm header>:is(a.hcta,a.btn){flex:0 0 auto;white-space:nowrap;padding-left:14px!important;padding-right:14px!important}
+}
+/* Tracewire between-boards link: >=44x44 tap target with zero visual shift */
+html body.nm .rt-lock a{display:inline!important;min-height:0!important;padding:calc(22px - .45em) 4px!important;margin:0 -4px!important;line-height:inherit!important}

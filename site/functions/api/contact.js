@@ -7,7 +7,14 @@ import { notify, envTag, isQa, delivered } from "./_notify.js";
 import { turnstile } from "./_ts.js";
 import { cleanAttr, dims, count, countable } from "./_mk.js";
 
-const TOPICS = ["Margin Teardown", "Campaign Sprint", "Board sessions and workshops", "Retained advisory", "Briefing invitation", "Something else"];
+const TOPICS = ["Margin Teardown", "Campaign Sprint", "Board sessions and workshops", "Retained advisory", "Fractional payments role", "Briefing invitation", "Something else"];
+// How each topic is tagged, counted and routed. Fractional roles are led by Anitha, so those alerts name both team members
+// (keys only, never addresses; the alert route and NOTIFY_EMAILS / NOTIFY_EMAILS_FRACTIONAL hold the addresses).
+export function route(topic) {
+  if (topic === "Briefing invitation") return { kind: "Briefing request", form: "briefing", event: "form_briefing" };
+  if (topic === "Fractional payments role") return { kind: "Fractional request", form: "fractional", event: "form_fractional", notify: ["avi", "anitha"] };
+  return { kind: "Contact request", form: "contact", event: "form_contact" };
+}
 const LIM = { name: 120, email: 200, company: 160, message: 5000 };
 const EMAIL = /^[^\s@<>()",;:]+@[^\s@<>()",;:]+\.[^\s@<>()",;:]{2,}$/;
 const PROD = new Set(["themarginwars.com", "www.themarginwars.com"]);
@@ -85,9 +92,10 @@ export async function onRequestPost(ctx) {
   } catch { return fail({ ok: false, error: "We could not save your message. Please try again, or email us directly." }, 500, "error"); }
 
   const md = dims(attr, request.headers.get("referer") || "/contact");
-  if (countable(isTest, md)) ctx.waitUntil(count(env, v.topic === "Briefing invitation" ? "form_briefing" : "form_contact", md));
+  const rt = route(v.topic);
+  if (countable(isTest, md)) ctx.waitUntil(count(env, rt.event, md));
   ctx.waitUntil((async () => {
-    const res = await notify(env, { kind: v.topic === "Briefing invitation" ? "Briefing request" : "Contact request", store: "D1 themarginwars" + (envTag(env) ? "-dev" : "") + "-contact", id, created_at, host, test: !!isTest, ...v }, { form: v.topic === "Briefing invitation" ? "briefing" : "contact", page: md.page, attribution: attr });
+    const res = await notify(env, { kind: rt.kind, store: "D1 themarginwars" + (envTag(env) ? "-dev" : "") + "-contact", id, created_at, host, test: !!isTest, ...v }, { form: rt.form, page: md.page, attribution: attr, notify: rt.notify });
     const ok = delivered(res) ? 1 : 0;
     try { await env.CONTACT_DB.prepare("UPDATE submissions SET notified = ?1, notify_error = ?2 WHERE id = ?3").bind(ok, res.length ? res.join(" ") : "no-notifier", id).run(); } catch {}
   })());

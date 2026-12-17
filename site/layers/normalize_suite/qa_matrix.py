@@ -16,7 +16,7 @@ M=ns2['M'];CON=ns2['CONTRAST']
 TARGET=(H/'qa_suite.py').read_text().split("TARGET=r'''")[1].split("'''")[0]
 eng,pset,part,parts=sys.argv[1],sys.argv[2],int(sys.argv[3]),int(sys.argv[4])
 routes=json.loads((H/'routes.json').read_text())
-KEY=['index.html','about.html','advisory.html','speaking.html','contact.html','writing.html','warroom.html','arcade.html','daily.html','ep1.html','calendar/index.html','wire/items/uk-fee-transparency/index.html','404.html']
+KEY=['index.html','about.html','advisory.html','fractional.html','speaking.html','contact.html','writing.html','warroom.html','arcade.html','daily.html','ep1.html','calendar/index.html','wire/items/uk-fee-transparency/index.html','404.html']
 def profiles(p):
   if pset=='core':return [('w375',{'viewport':{'width':375,'height':812}}),('w390',{'viewport':{'width':390,'height':844}}),('w768',{'viewport':{'width':768,'height':1024}}),('w1440',{'viewport':{'width':1440,'height':900}})]
   D=p.devices;mob=lambda n:{k:v for k,v in D[n].items() if not (eng=='firefox' and k=='is_mobile')}

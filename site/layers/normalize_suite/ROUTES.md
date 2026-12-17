@@ -47,8 +47,10 @@
 - /ep8 (`ep8.html`) — games
 - /ep9 (`ep9.html`) — games
 - /feeds/ (`feeds/index.html`) — feeds
+- /fractional (`fractional.html`) — core
 - / (`index.html`) — core
 - /leak (`leak.html`) — games
+- /privacy (`privacy.html`) — core
 - /quiz (`quiz.html`) — games
 - /route-briefs/items/anz-card-context-20261108/ (`route-briefs/items/anz-card-context-20261108/index.html`) — route-briefs
 - /route-briefs/items/br-instant-context-20261108/ (`route-briefs/items/br-instant-context-20261108/index.html`) — route-briefs

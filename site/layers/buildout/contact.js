@@ -2,12 +2,12 @@
 (function(){var f=document.getElementById('contact-form');if(!f)return;
 var KEYS={'themarginwars-dev.pages.dev':'0x4AAAAAAF7sH18lHsCygRFq'},PROD='0x4AAAAAAF7re4tqJBnuPWrR',TEST='1x00000000000000000000AA';
 var h=location.hostname,key=/^(localhost|127\.0\.0\.1|\[::1\])$/.test(h)?TEST:(KEYS[h]||(/\.themarginwars-dev\.pages\.dev$/.test(h)?KEYS['themarginwars-dev.pages.dev']:PROD));
-var T={briefing:'Briefing invitation',teardown:'Margin Teardown',sprint:'Campaign Sprint',board:'Board sessions and workshops',retained:'Retained advisory',other:'Something else'};
+var T={briefing:'Briefing invitation',teardown:'Margin Teardown',sprint:'Campaign Sprint',board:'Board sessions and workshops',retained:'Retained advisory',fractional:'Fractional payments role',other:'Something else'};
 var EM=/^[^\s@<>()",;:]+@[^\s@<>()",;:]+\.[^\s@<>()",;:]{2,}$/;
 var st=f.querySelector('.cf-status'),btn=f.querySelector('.cf-send'),body=f.querySelector('.cf-body'),done=document.getElementById('cf-done'),token='',wid=null,tsLoaded=false;
 f.hidden=false;f.setAttribute('novalidate','');
 var more=f.querySelector('.cf-more'),ttl=document.getElementById('cf-title'),led=document.getElementById('cf-lede'),lab=f.querySelector('label[for=cf-message]'),sendL=btn.querySelector('span');
-var COPY={'Margin Teardown':['Book a Teardown','Tell us what you want torn down. Your email is enough to start. A line is optional.','What do you want torn down?','Send request'],'Briefing invitation':['Request a Briefing invitation','Your email is enough. A line is optional.','What would you like to tell us?','Send request']};
+var COPY={'Margin Teardown':['Book a Teardown','Tell us what you want torn down. Your email is enough to start. A line is optional.','What do you want torn down?','Send request'],'Fractional payments role':['Discuss a fractional role','Tell us the seat and the number it owns. Anitha leads every fractional engagement. Your email is enough to start.','Which seat do you need filled?','Send request'],'Briefing invitation':['Request a Briefing invitation','Your email is enough. A line is optional.','What would you like to tell us?','Send request']};
 var COPY_DEFAULT=['Send us a message','Your email is enough to start. A line is optional.','What do you need?','Send message'];
 function ev(n){var sent=false;function send(){if(sent||!window.TMW_EV)return;sent=true;try{window.TMW_EV(n)}catch(e){}}send();if(!sent){document.addEventListener('DOMContentLoaded',send);window.addEventListener('load',send);setTimeout(send,0)}}
 function evOnce(n){var k='tmw_form_'+n+'_'+location.pathname.replace(/[^a-z0-9]+/gi,'-');try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1')}catch(e){}ev(n)}
