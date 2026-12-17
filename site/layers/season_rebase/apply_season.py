@@ -132,13 +132,12 @@ def section(attrs):
     return "<section " + " ".join(f'{k}="{v}"' for k, v in sorted(attrs.items())) + "></section>"
 OLDPV = r"/^(review\.themarginwars\.pages\.dev|localhost|127\.0\.0\.1)$/"
 NEWPV = "/" + C["preview_hosts"].replace("/", "\\/") + "/"
-IDX = "var idx=0;for(var i=0;i<B.length;i++)if(B[i].date<=today)idx=i;"
-GAP = ("if(!PREV&&today>B[B.length-1].date){root.innerHTML='<div class=\"rt-lock\"><p class=\"rt-k\">Between boards</p>"
-       "<h2>The next board is coming</h2><p>New Tracewire boards are on the way. Play the <a href=\"daily.html\">Daily</a> while you wait.</p></div>';return}")
+LOOP = "var idx=0,last=B[B.length-1].date;for(var i=0;i<B.length;i++)if(B[i].date<=today)idx=i;if(today>last){var days=Math.round((Date.parse(today+'T12:00:00Z')-Date.parse(last+'T12:00:00Z'))/864e5);idx=(days-1)%B.length}"
 for js in ("games.js", "tracewire.js"):
     p = ROOT / "assets" / js; s = o = rd(p); s = s.replace(OLDPV, NEWPV)
-    if js == "tracewire.js" and GAP not in s:
-        assert s.count(IDX) == 1, "tracewire idx line not found"; s = s.replace(IDX, IDX + GAP)
+    if js == "tracewire.js" and LOOP not in s:
+        s = re.sub(r"var idx=0;for\(var i=0;i<B\.length;i\+\+\)if\(B\[i\]\.date<=today\)idx=i;(?:if\(!PREV&&today>B\[B\.length-1\]\.date\)\{.*?;return\})?", LOOP, s, count=1)
+        assert LOOP in s, "tracewire loop line not found"
     n += wr(p, s, o)
 LAUNCH = C["launch"]
 LOCK = ('<template class="s1-lock" id="s1-lock"><section class="ihero s1-lock"><h1><span>Season 1</span><span>starts Monday, Nov 16</span></h1>'

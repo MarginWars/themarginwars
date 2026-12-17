@@ -48,7 +48,7 @@ t = A / "tracewire.js"; s = t.read_text()
 if 'class="rt-mws"' not in s:
     s, n = re.subn(r"'<div class=\"rt-share\">.*?</p></div><p class=\"rt-next\"></p>'", "'<div class=\"rt-mws\"></div><p class=\"rt-next\"></p>'", s, flags=re.S); assert n == 1, "rt-share"
     s = sub1(s, "res.hidden=false;var tx=shareText();res.querySelector('.rt-txt').textContent=tx;",
-             "res.hidden=false;var tx=shareText();res.querySelector('.rt-mws').innerHTML=window.MWS?MWS.box({game:'tracewire',label:'Tracewire',meta:'No. '+b.no+' · '+nice(b.date),score:fmt(st.t),sub:st.hints?st.hints+(st.hints>1?' hints':' hint'):'No hints. Clean run.',text:tx,card:{h:'Tracewire No. '+b.no+': solved in '+fmt(st.t),s:'Payments people: can you trace it faster?'}}):'';", "tw-inject")
+             "res.hidden=false;var tx=shareText();res.querySelector('.rt-mws').innerHTML=window.MWS?MWS.box({game:'tracewire',label:'Tracewire',meta:'No. '+b.no+' · '+nice(playDate),score:fmt(st.t),sub:st.hints?st.hints+(st.hints>1?' hints':' hint'):'No hints. Clean run.',text:tx,card:{h:'Tracewire No. '+b.no+': solved in '+fmt(st.t),s:'Payments people: can you trace it faster?'}}):'';", "tw-inject")
     s, n = re.subn(r"\n var draw2=function\(\).*?\n res\.querySelector\('\[data-s=copy\]'\)\.onclick=function\(\)\{.*?\};", "", s, flags=re.S); assert n == 1, "tw-old-wiring"
 t.write_text(s)
 
