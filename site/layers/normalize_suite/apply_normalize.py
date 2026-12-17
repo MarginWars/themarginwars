@@ -46,7 +46,7 @@ if os.environ.get('SUITE_POLISH','1')!='0':(D/'assets/polish.js').write_text((H/
 # The server assistant's old snapshot still contained the removed CV/colleague copy.
 # Derive its factual payload ONLY from the same approved, public HTML; never private notes.
 knowledge=[]
-for name in ('index','about','advisory','speaking','writing','contact'):
+for name in ('index','about','advisory','fractional','speaking','writing','contact'):
     page=BeautifulSoup((D/(name+'.html')).read_text(),'html.parser').select_one('main')
     for el in page.select('script,style,template'):el.decompose()
     text='\n'.join(t.strip() for t in page.stripped_strings)

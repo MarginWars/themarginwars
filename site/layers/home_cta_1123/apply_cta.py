@@ -87,7 +87,7 @@ if s != o:
 # Refresh the assistant snapshot after this last HTML layer so it includes the strip.
 # normalize_suite writes this earlier, before eval and this layer.
 knowledge = []
-for name in ("index", "about", "advisory", "speaking", "writing", "contact"):
+for name in ("index", "about", "advisory", "fractional", "speaking", "writing", "contact"):
     page = BeautifulSoup((ROOT / (name + ".html")).read_text(), "html.parser").select_one("main")
     for el in page.select("script,style,template"):
         el.decompose()

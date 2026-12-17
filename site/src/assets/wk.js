@@ -25,7 +25,7 @@ function board(){q('.tmap .tm-lanes').forEach(function(L,bi){var lanes=q('.tm-la
  L.parentNode.insertBefore(tl,L);sel(0,false)})}
 /* Next: compact engagement router onto the existing email method */
 function router(){if(!d.body.classList.contains('pg-contact'))return;var mail=q('main a[href^="mailto:"]')[0];if(!mail||d.querySelector('.wk-route'))return;
- var names=['Margin Teardown','Campaign Sprint','Board sessions and workshops','Retained advisory'];var base=mail.getAttribute('href').split('?')[0];
+ var names=['Margin Teardown','Campaign Sprint','Board sessions and workshops','Retained advisory','Fractional payments role'];var base=mail.getAttribute('href').split('?')[0];
  var f=el('form','wk-route');f.setAttribute('aria-labelledby','wkr-h');var lg=(q('.eng-cta a')[0]||{}).textContent||'Ways to work together';
  f.innerHTML='<fieldset><legend id="wkr-h">'+lg+'</legend><div class="wk-opts">'+names.map(function(n,k){return '<label class="wk-opt"><input type="radio" name="wkr" value="'+n+'"'+(k?'':' checked')+'><span class="wk-no" aria-hidden="true">'+String(k+1).padStart(2,'0')+'</span><b>'+n+'</b></label>'}).join('')+'</div><div class="wk-go"><a class="btn" href="'+base+'">'+mail.textContent+' &rarr;</a></div></fieldset>';
  var go=f.querySelector('.wk-go a');function up(){var v=f.querySelector('input:checked').value;go.href=base+'?subject='+encodeURIComponent(v)}f.addEventListener('change',up);f.addEventListener('submit',function(e){e.preventDefault()});up();

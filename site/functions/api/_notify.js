@@ -5,6 +5,8 @@
 //  2. Email fallback (only when the primary did not report mail delivered):
 //     MAILER service binding -> Worker themarginwars-contact-mailer -> Email Routing send_email.
 //     Recipients from the NOTIFY_EMAILS secret. Full details go to the team only. Never to the visitor.
+//     Fractional-role inquiries (form "fractional") also go to NOTIFY_EMAILS_FRACTIONAL (optional secret, comma list),
+//     deduped against NOTIFY_EMAILS, and the alert payload carries notify: ["avi", "anitha"] so the route reaches both.
 //     There is no Slack fallback: the old SLACK_WEBHOOK_URL path was retired on 10 Nov 2026.
 // SITE_ENV="dev" prefixes [DEV]; test submissions are prefixed [TEST].
 export const envTag = env => (String(env.SITE_ENV || "").toLowerCase() === "dev" ? "DEV" : "");
@@ -64,6 +66,7 @@ export async function notify(env, s, extra = {}) {
 
   const payload = { ...s, tag, env: tag === "DEV" ? "dev" : "prod" };
   if (extra.form) payload.form = extra.form;
+  if (Array.isArray(extra.notify) && extra.notify.length) payload.notify = extra.notify.map(x => String(x).slice(0, 40)).slice(0, 5);
   if (extra.page) payload.page = String(extra.page).slice(0, 300);
   const attribution = attrOut(extra.attribution);
   if (attribution) payload.attribution = attribution;
@@ -77,7 +80,7 @@ export async function notify(env, s, extra = {}) {
   if (h.mail) res.push("mail:ok(harness)");
   else if (env.MAILER) {
     try {
-      const to = String(env.NOTIFY_EMAILS || "").split(",").map(x => x.trim()).filter(Boolean);
+      const to = recipients(env, extra.form);
       const r = await env.MAILER.fetch("https://mailer/notify", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ ...s, tag, to }) });
       const d = await r.json().catch(() => ({})); res.push(d.ok ? "mail:ok" : "mail:" + String(d.summary || d.error || r.status).slice(0, 240));
     } catch (x) { res.push("mail:" + short(x)); }
@@ -86,6 +89,14 @@ export async function notify(env, s, extra = {}) {
   // A Slack failure on the route is recorded (and the email fallback still carries the full record).
   res.push(h.slack ? "slack:ok(harness)" : "slack-fail:no-fallback");
   return res;
+}
+
+// Fallback email recipients: NOTIFY_EMAILS for every form; fractional inquiries add NOTIFY_EMAILS_FRACTIONAL (deduped).
+export function recipients(env, form) {
+  const list = v => String(v || "").split(",").map(x => x.trim()).filter(Boolean);
+  const to = list(env.NOTIFY_EMAILS);
+  if (form === "fractional") for (const x of list(env.NOTIFY_EMAILS_FRACTIONAL)) if (!to.some(y => y.toLowerCase() === x.toLowerCase())) to.push(x);
+  return to.slice(0, 5);
 }
 
 // Delivered when the email reached the team (route or fallback); a Slack-only miss is recorded in notify_error.

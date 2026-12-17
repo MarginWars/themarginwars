@@ -31,7 +31,7 @@ for p in pages:
  if n!=t:wr(p,n)
 
 # ---------- 2 contact form ----------
-TOPICS=['Margin Teardown','Campaign Sprint','Board sessions and workshops','Retained advisory','Briefing invitation','Something else']
+TOPICS=['Margin Teardown','Campaign Sprint','Board sessions and workshops','Retained advisory','Fractional payments role','Briefing invitation','Something else']
 def fld(n,label,typ='text',ac='',extra='',cls='',opt=False,ta=False):
  req='' if opt else ' required aria-required="true"'
  lab=f'<label class="cf-l" for="cf-{n}">{label}'+(' <span class="cf-opt">(optional)</span>' if opt else '')+'</label>'
@@ -132,6 +132,12 @@ def meta_get(t,attr,key):
  if not m:return None
  c=re.search(r'content="([^"]*)"',m.group(0));return html.unescape(c.group(1)) if c else None
 ORG={'@type':'Organization','@id':PROD+'/#org','name':'The Margin Wars','url':PROD+'/','slogan':'Payments tactics from the front lines.','logo':{'@type':'ImageObject','url':PROD+'/assets/brand/icon-512.png','width':512,'height':512},'image':PROD+'/assets/brand/og-default.png','sameAs':['https://themarginwars.substack.com','https://www.linkedin.com/company/themarginwars'],'member':[{'@type':'Person','@id':PROD+'/about#avi','name':'Avi','sameAs':['https://www.linkedin.com/in/avi-reddy-64b07218']},{'@type':'Person','@id':PROD+'/about#anitha','name':'Anitha'}]}
+def FRACTIONAL_SERVICE(url,desc):  # /fractional (17 Dec 2026): led and delivered by Anitha, by proposal (no published price)
+ roles=['Fractional Head of Payments','Fractional Head of Acquiring','Fractional Market Launch']
+ return {'@type':'Service','name':'Fractional payments leadership','serviceType':'Fractional payments leadership','description':desc,'url':url,
+  'provider':{'@type':'Person','@id':PROD+'/about#anitha','name':'Anitha'},'brand':{'@id':PROD+'/#org'},
+  'hasOfferCatalog':{'@type':'OfferCatalog','name':'Fractional roles','itemListElement':[{'@type':'Offer','description':'By proposal','itemOffered':{'@type':'Service','name':r}} for r in roles]}}
+LASTMOD={'fractional.html':'2026-12-17'}
 titles={};descs={};sitemap=[]
 for p in pages:
  rel=p.relative_to(ROOT).as_posix();t=rd(p)
@@ -173,6 +179,7 @@ for p in pages:
   if d:a['datePublished']=d
   ld=[ORG,a]
  else:ld=[ORG,{'@type':'WebPage','name':og_title,'description':desc,'url':url,'isPartOf':{'@id':PROD+'/#site'},'publisher':{'@id':PROD+'/#org'}}]
+ if rel=='fractional.html':ld.append(FRACTIONAL_SERVICE(url,desc))
  seo=('<!--bo-seo-->'+f'<link href="{url}" rel="canonical"/>'
   +f'<meta content="{"article" if item else "website"}" property="og:type"/><meta content="The Margin Wars" property="og:site_name"/><meta content="en_US" property="og:locale"/>'
   +f'<meta content="{e(og_title)}" property="og:title"/><meta content="{e(desc)}" property="og:description"/><meta content="{url}" property="og:url"/>'
@@ -181,7 +188,7 @@ for p in pages:
   +'<script type="application/ld+json">'+json.dumps({'@context':'https://schema.org','@graph':ld},ensure_ascii=False,separators=(',',':')).replace('</','<\\/')+'</script><!--/bo-seo-->')
  t=t.replace('</title>','</title>'+seo,1) if False else re.sub(r'(<meta\b[^>]*name="description"[^>]*>)',lambda m:m.group(1)+seo,t,count=1)
  wr(p,t);titles.setdefault(title,[]).append(rel);descs.setdefault(desc,[]).append(rel)
- lm=item_date(parts[0],parts[2]) if item else '2026-11-10'
+ lm=item_date(parts[0],parts[2]) if item else LASTMOD.get(rel,'2026-11-10')
  sitemap.append((url,lm))
 dupt={k:v for k,v in titles.items() if len(v)>1};dupd={k:v for k,v in descs.items() if len(v)>1}
 assert not dupt,('duplicate titles',dupt);assert not dupd,('duplicate descriptions',dupd)
