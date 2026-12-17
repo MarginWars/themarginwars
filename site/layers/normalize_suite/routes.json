@@ -4,28 +4,28 @@
     "route": "/404",
     "family": "core",
     "controls": 0,
-    "links": 18
+    "links": 22
   },
   {
     "file": "about.html",
     "route": "/about",
     "family": "core",
     "controls": 3,
-    "links": 19
+    "links": 23
   },
   {
     "file": "advisory.html",
     "route": "/advisory",
     "family": "core",
     "controls": 12,
-    "links": 48
+    "links": 53
   },
   {
     "file": "arcade.html",
     "route": "/arcade",
     "family": "games",
     "controls": 1,
-    "links": 24
+    "links": 35
   },
   {
     "file": "bp-watch/index.html",
@@ -227,22 +227,22 @@
     "file": "contact.html",
     "route": "/contact",
     "family": "core",
-    "controls": 12,
-    "links": 21
+    "controls": 15,
+    "links": 26
   },
   {
     "file": "daily.html",
     "route": "/daily",
     "family": "games",
     "controls": 0,
-    "links": 15
+    "links": 18
   },
   {
     "file": "deal.html",
     "route": "/deal",
     "family": "games",
     "controls": 0,
-    "links": 15
+    "links": 18
   },
   {
     "file": "digest/2026-11-08/index.html",
@@ -263,63 +263,63 @@
     "route": "/ep1",
     "family": "games",
     "controls": 0,
-    "links": 17
+    "links": 20
   },
   {
     "file": "ep2.html",
     "route": "/ep2",
     "family": "games",
     "controls": 0,
-    "links": 17
+    "links": 20
   },
   {
     "file": "ep3.html",
     "route": "/ep3",
     "family": "games",
     "controls": 0,
-    "links": 17
+    "links": 20
   },
   {
     "file": "ep4.html",
     "route": "/ep4",
     "family": "games",
     "controls": 0,
-    "links": 17
+    "links": 18
   },
   {
     "file": "ep5.html",
     "route": "/ep5",
     "family": "games",
     "controls": 0,
-    "links": 17
+    "links": 22
   },
   {
     "file": "ep6.html",
     "route": "/ep6",
     "family": "games",
     "controls": 0,
-    "links": 17
+    "links": 18
   },
   {
     "file": "ep7.html",
     "route": "/ep7",
     "family": "games",
     "controls": 0,
-    "links": 17
+    "links": 20
   },
   {
     "file": "ep8.html",
     "route": "/ep8",
     "family": "games",
     "controls": 0,
-    "links": 17
+    "links": 18
   },
   {
     "file": "ep9.html",
     "route": "/ep9",
     "family": "games",
     "controls": 0,
-    "links": 17
+    "links": 20
   },
   {
     "file": "feeds/index.html",
@@ -329,25 +329,39 @@
     "links": 65
   },
   {
+    "file": "fractional.html",
+    "route": "/fractional",
+    "family": "core",
+    "controls": 0,
+    "links": 22
+  },
+  {
     "file": "index.html",
     "route": "/",
     "family": "core",
-    "controls": 76,
-    "links": 102
+    "controls": 68,
+    "links": 77
   },
   {
     "file": "leak.html",
     "route": "/leak",
     "family": "games",
     "controls": 0,
-    "links": 15
+    "links": 18
+  },
+  {
+    "file": "privacy.html",
+    "route": "/privacy",
+    "family": "core",
+    "controls": 0,
+    "links": 20
   },
   {
     "file": "quiz.html",
     "route": "/quiz",
     "family": "games",
     "controls": 1,
-    "links": 15
+    "links": 18
   },
   {
     "file": "route-briefs/items/anz-card-context-20261108/index.html",
@@ -382,21 +396,21 @@
     "route": "/speaking",
     "family": "core",
     "controls": 6,
-    "links": 18
+    "links": 21
   },
   {
     "file": "tracewire.html",
     "route": "/tracewire",
     "family": "games",
     "controls": 0,
-    "links": 15
+    "links": 18
   },
   {
     "file": "warroom.html",
     "route": "/warroom",
     "family": "core",
     "controls": 8,
-    "links": 36
+    "links": 39
   },
   {
     "file": "wire/index.html",
@@ -627,6 +641,6 @@
     "route": "/writing",
     "family": "core",
     "controls": 1,
-    "links": 16
+    "links": 19
   }
 ]

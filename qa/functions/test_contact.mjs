@@ -1,6 +1,7 @@
 // Contract tests for the short contact / Briefing form: email is required, the one-line message is optional.
 import assert from "node:assert/strict";
-import { validate } from "../../site/functions/api/contact.js";
+import { validate, route } from "../../site/functions/api/contact.js";
+import { recipients } from "../../site/functions/api/_notify.js";
 
 let n = 0;
 const t = (name, fn) => { fn(); n++; };
@@ -38,6 +39,26 @@ t("missing or invalid email is rejected", () => {
 t("unknown topic is rejected", () => {
   const { e } = validate({ email: "ops@example.com", topic: "Not a topic" });
   assert.equal(e.topic, "Please choose a topic.");
+});
+
+t("fractional payments role is a valid topic, tagged Fractional and routed to both team members", () => {
+  const { v, e } = validate({ email: "ops@example.com", topic: "Fractional payments role" });
+  assert.deepEqual(e, {});
+  const r = route(v.topic);
+  assert.equal(r.kind, "Fractional request");
+  assert.equal(r.form, "fractional");
+  assert.equal(r.event, "form_fractional");
+  assert.deepEqual(r.notify, ["avi", "anitha"]);
+  assert.equal(route("Briefing invitation").event, "form_briefing");
+  assert.equal(route("Margin Teardown").kind, "Contact request");
+  assert.equal(route("Margin Teardown").notify, undefined);
+});
+
+t("fallback recipients add the fractional list only for fractional inquiries, deduped", () => {
+  const env = { NOTIFY_EMAILS: "a@example.com, b@example.com", NOTIFY_EMAILS_FRACTIONAL: "B@example.com,c@example.com" };
+  assert.deepEqual(recipients(env, "contact"), ["a@example.com", "b@example.com"]);
+  assert.deepEqual(recipients(env, "fractional"), ["a@example.com", "b@example.com", "c@example.com"]);
+  assert.deepEqual(recipients({ NOTIFY_EMAILS: "a@example.com" }, "fractional"), ["a@example.com"]);
 });
 
 console.log(`contact: ${n} local tests passed`);

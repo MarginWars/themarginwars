@@ -21,11 +21,16 @@ await t("form funnel events are accepted client events and not stored-submission
     assert.equal(CLIENT_EVENTS.has(ev), true, ev);
     assert.equal(FORM_EVENTS.has(ev), false, ev);
   }
-  for (const ev of ["form_contact", "form_briefing", "form_escalation"]) {
+  for (const ev of ["form_contact", "form_briefing", "form_fractional", "form_escalation"]) {
     assert.equal(CLIENT_EVENTS.has(ev), false, ev);
     assert.equal(FUNNEL_EVENTS.has(ev), false, ev);
     assert.equal(FORM_EVENTS.has(ev), true, ev);
   }
+});
+
+await t("cta_fractional is a client event", () => {
+  assert.equal(CLIENT_EVENTS.has("cta_fractional"), true);
+  assert.equal(FORM_EVENTS.has("cta_fractional"), false);
 });
 
 await t("pathOf strips .html and keeps episode paths", () => {

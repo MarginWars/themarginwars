@@ -69,3 +69,7 @@ html body a.brand[data-logo="current"]{border-left:3px solid #B5237F;padding-lef
 footer .foot-tag{font:400 13px/1.5 'Martian Mono',ui-monospace,monospace;letter-spacing:.01em;margin-bottom:12px}
 /* assistant escalation: human check slot */
 .sold form.esc .ts:empty{display:none}.sold form.esc .ts{margin:8px 0 4px;min-height:65px}
+/* 7 topics (Fractional payments role added 17 Dec 2026): the last option spans the row so no grid row is left with an orphan */
+form.cform .wk-opts>.wk-opt:last-child:nth-child(3n+1){grid-column:1/-1}
+@media(max-width:900px){form.cform .wk-opts>.wk-opt:last-child:nth-child(3n+1){grid-column:auto}form.cform .wk-opts>.wk-opt:last-child:nth-child(odd){grid-column:1/-1}}
+@media(max-width:480px){form.cform .wk-opts>.wk-opt:last-child{grid-column:auto}}
