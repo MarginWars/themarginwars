@@ -134,7 +134,7 @@ OLDPV = r"/^(review\.themarginwars\.pages\.dev|localhost|127\.0\.0\.1)$/"
 NEWPV = "/" + C["preview_hosts"].replace("/", "\\/") + "/"
 IDX = "var idx=0;for(var i=0;i<B.length;i++)if(B[i].date<=today)idx=i;"
 GAP = ("if(!PREV&&today>B[B.length-1].date){root.innerHTML='<div class=\"rt-lock\"><p class=\"rt-k\">Between boards</p>"
-       "<h2>The next board is coming</h2><p>New Tracewire boards are on the way. Play the <a href=\"daily.html\">Daily</a> while you wait.</p></div>';return}")
+       "<h2>The next board is coming</h2><p>New Tracewire boards are on the way. Play the <a class=\"nm-inline\" href=\"daily.html\">Daily</a> while you wait.</p></div>';return}")
 for js in ("games.js", "tracewire.js"):
     p = ROOT / "assets" / js; s = o = rd(p); s = s.replace(OLDPV, NEWPV)
     if js == "tracewire.js" and GAP not in s:
