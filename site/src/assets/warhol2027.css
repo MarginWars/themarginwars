@@ -1,0 +1,630 @@
+/* Margin Wars 2027 Visual System — Bold Warhol Silkscreen Pop Art + Clean Editorial Body
+   Locked palette: Dark Hero #101315, Editorial White #FFFFFF, Paper #F4F6F7,
+   Primary Sky #8FB0E0 + Magenta #B5237F (text-safe #9A1C6B),
+   Secondary Violet #A08FE6 + Coral #EA6259 (text-safe #A8342B, dark ink #111417 on coral).
+   Zero gold, zero hands, zero generic vector icons. */
+
+:root {
+  --w27-dark: #101315;
+  --w27-dark-2: #181D21;
+  --w27-white: #FFFFFF;
+  --w27-paper: #F4F6F7;
+  --w27-ink: #111417;
+  --w27-muted: #4A5560;
+  --w27-dark-muted: #D5DCE3;
+  --w27-border: #DDE1E4;
+  --w27-sky: #8FB0E0;
+  --w27-magenta: #B5237F;
+  --w27-magenta-txt: #9A1C6B;
+  --w27-violet: #A08FE6;
+  --w27-coral: #EA6259;
+  --w27-coral-txt: #A8342B;
+}
+
+/* ---------- Shared Dark Hero Band (Homepage, Writing, War Stories) ---------- */
+html body.nm .w27-hero,
+html body.nm.pg-index main > section.hero[data-w27],
+html body.nm.pg-writing main > section.ihero[data-w27] {
+  position: relative;
+  background: var(--w27-dark) !important;
+  color: var(--w27-white) !important;
+  min-height: auto !important;
+  padding-top: var(--R, 64px) !important;
+  padding-bottom: var(--R, 64px) !important;
+  padding-left: max(var(--edge, var(--E, 16px)), env(safe-area-inset-left, 0px)) !important;
+  padding-right: max(var(--edge, var(--E, 16px)), env(safe-area-inset-right, 0px)) !important;
+  border-bottom: 4px solid var(--w27-sky);
+  overflow: hidden;
+  display: block !important;
+}
+
+html body.nm .w27-hero.w27-theme-vc {
+  border-bottom-color: var(--w27-violet);
+}
+
+html body.nm .w27-hero.w27-theme-sc,
+html body.nm [data-w27="writing"] {
+  border-bottom-color: var(--w27-coral);
+}
+
+html body.nm :is(.w27-hero,[data-w27]) .slab,
+html body.nm :is(.w27-hero,[data-w27]) .ring,
+html body.nm :is(.w27-hero,[data-w27]) .beam,
+html body.nm :is(.w27-hero,[data-w27]) .plate-sweep {
+  display: none !important;
+}
+
+html body.nm .w27-hero-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 32px;
+  align-items: center;
+  width: 100%;
+  max-width: 1072px;
+  margin: 0 auto;
+}
+
+@media (min-width: 960px) {
+  html body.nm .w27-hero-grid {
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+    gap: 48px;
+  }
+  html body.nm .w27-hero-grid.w27-story-grid {
+    grid-template-columns: 1fr;
+    gap: 36px;
+  }
+}
+
+html body.nm .w27-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 16px 0 !important;
+  font: 700 12px/1.3 "Martian Mono", monospace;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--w27-sky);
+}
+
+html body.nm .w27-theme-vc .w27-eyebrow {
+  color: var(--w27-violet);
+}
+
+html body.nm :is(.w27-theme-sc,[data-w27="writing"]) .w27-eyebrow {
+  color: var(--w27-sky);
+}
+
+html body.nm :is(.w27-hero,[data-w27]) h1 {
+  margin: 0 0 var(--HB, 16px) 0 !important;
+  color: var(--w27-white) !important;
+  font: 900 clamp(34px, 4.6vw, 56px)/1.04 "Schibsted Grotesk", system-ui, sans-serif !important;
+  letter-spacing: -0.025em;
+  text-wrap: balance;
+  max-width: 18ch;
+}
+
+html body.nm .w27-story-grid h1 {
+  max-width: 24ch;
+}
+
+html body.nm :is(.w27-hero,[data-w27]) .w27-lede {
+  margin: 0 0 28px 0 !important;
+  color: var(--w27-dark-muted) !important;
+  font: 400 clamp(16px, 1.6vw, 19px)/1.55 "Schibsted Grotesk", system-ui, sans-serif !important;
+  max-width: 56ch;
+  text-wrap: pretty;
+}
+
+html body.nm .w27-hero-btns {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 16px;
+  align-items: center;
+}
+
+html body.nm .w27-btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  min-width: 44px;
+  padding: 12px 22px;
+  background: var(--w27-magenta) !important;
+  color: var(--w27-white) !important;
+  border: 2px solid var(--w27-magenta) !important;
+  font: 700 14px/1.2 "Schibsted Grotesk", system-ui, sans-serif !important;
+  text-decoration: none !important;
+  letter-spacing: 0.02em;
+  box-sizing: border-box;
+}
+
+html body.nm .w27-btn-primary:hover,
+html body.nm .w27-btn-primary:focus-visible {
+  background: #9A1C6B !important;
+  border-color: var(--w27-white) !important;
+}
+
+html body.nm .w27-theme-vc .w27-btn-primary {
+  background: var(--w27-coral) !important;
+  color: var(--w27-ink) !important;
+  border-color: var(--w27-coral) !important;
+}
+
+html body.nm .w27-theme-vc .w27-btn-primary:hover,
+html body.nm .w27-theme-vc .w27-btn-primary:focus-visible {
+  background: #F07A72 !important;
+  border-color: var(--w27-white) !important;
+}
+
+html body.nm .w27-btn-outline {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  min-width: 44px;
+  padding: 12px 20px;
+  background: transparent !important;
+  color: var(--w27-white) !important;
+  border: 2px solid var(--w27-sky) !important;
+  font: 700 14px/1.2 "Schibsted Grotesk", system-ui, sans-serif !important;
+  text-decoration: none !important;
+  box-sizing: border-box;
+}
+
+html body.nm .w27-theme-vc .w27-btn-outline {
+  border-color: var(--w27-violet) !important;
+}
+
+html body.nm .w27-btn-outline:hover,
+html body.nm .w27-btn-outline:focus-visible {
+  background: rgba(255, 255, 255, 0.1) !important;
+  border-color: var(--w27-white) !important;
+}
+
+html body.nm .w27-btn-dark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  min-width: 44px;
+  padding: 12px 20px;
+  background: var(--w27-ink) !important;
+  color: var(--w27-white) !important;
+  border: 2px solid var(--w27-ink) !important;
+  font: 700 14px/1.2 "Schibsted Grotesk", system-ui, sans-serif !important;
+  text-decoration: none !important;
+  box-sizing: border-box;
+}
+
+html body.nm .w27-btn-dark:hover,
+html body.nm .w27-btn-dark:focus-visible {
+  background: var(--w27-magenta-txt) !important;
+  border-color: var(--w27-magenta-txt) !important;
+}
+
+/* ---------- Framed Warhol Silkscreen Print ---------- */
+html body.nm .w27-frame {
+  margin: 0 !important;
+  padding: 0 10px 10px 0;
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 460px;
+  justify-self: center;
+}
+
+html body.nm .w27-story-grid .w27-frame {
+  max-width: 920px;
+  justify-self: start;
+}
+
+html body.nm .w27-frame-box {
+  background: var(--w27-white);
+  padding: 10px;
+  border: 2px solid var(--w27-white);
+  box-shadow: 10px 10px 0 var(--w27-sky);
+  display: block;
+}
+
+html body.nm .w27-theme-vc .w27-frame-box {
+  box-shadow: 10px 10px 0 var(--w27-violet);
+}
+
+html body.nm :is(.w27-theme-sc,[data-w27="writing"]) .w27-frame-box {
+  box-shadow: 10px 10px 0 var(--w27-coral);
+}
+
+html body.nm .w27-frame-box img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+}
+
+html body.nm .w27-frame-box.w27-diptych img {
+  aspect-ratio: 1000 / 496;
+}
+
+html body.nm .w27-frame figcaption {
+  margin-top: 16px;
+  font: 500 12px/1.4 "Martian Mono", monospace;
+  color: var(--w27-dark-muted);
+  letter-spacing: 0.04em;
+}
+
+html body.nm .w27-back {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  margin-bottom: 12px;
+  color: var(--w27-sky) !important;
+  font: 600 13px/1.3 "Martian Mono", monospace;
+  text-decoration: none;
+  letter-spacing: 0.04em;
+}
+
+html body.nm .w27-back:hover,
+html body.nm .w27-back:focus-visible {
+  color: var(--w27-white) !important;
+  text-decoration: underline;
+}
+
+/* ---------- Homepage Featured War Story Band ---------- */
+html body.nm .w27-section {
+  padding-top: var(--R, 64px) !important;
+  padding-bottom: var(--R, 64px) !important;
+  padding-left: max(var(--edge, var(--E, 16px)), env(safe-area-inset-left, 0px)) !important;
+  padding-right: max(var(--edge, var(--E, 16px)), env(safe-area-inset-right, 0px)) !important;
+  background: var(--w27-white);
+  color: var(--w27-ink);
+}
+
+html body.nm .w27-section.w27-paper {
+  background: var(--w27-paper);
+}
+
+html body.nm .w27-inner {
+  max-width: 1072px;
+  margin: 0 auto;
+  width: 100%;
+}
+
+html body.nm .w27-kicker {
+  margin: 0 0 12px 0 !important;
+  font: 700 12px/1.3 "Martian Mono", monospace;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--w27-magenta-txt);
+}
+
+html body.nm .w27-kicker.w27-k-coral {
+  color: var(--w27-coral-txt);
+}
+
+html body.nm .w27-section h2 {
+  margin: 0 0 var(--HB, 16px) 0 !important;
+  font: 800 clamp(26px, 3vw, 38px)/1.12 "Schibsted Grotesk", system-ui, sans-serif !important;
+  color: var(--w27-ink) !important;
+  text-wrap: balance;
+}
+
+/* Featured War Story Card (2-col on desktop, symmetrical) */
+html body.nm .w27-feat-card {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 24px;
+  background: var(--w27-white);
+  border: 2px solid var(--w27-ink);
+  padding: 24px;
+  align-items: center;
+}
+
+@media (min-width: 820px) {
+  html body.nm .w27-feat-card {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+    gap: 36px;
+    padding: 32px;
+  }
+}
+
+html body.nm .w27-feat-media img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 2px solid var(--w27-ink);
+}
+
+html body.nm .w27-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0 0 14px 0;
+}
+
+html body.nm .w27-tag {
+  display: inline-block;
+  padding: 4px 10px;
+  font: 700 11px/1.2 "Martian Mono", monospace;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  background: var(--w27-dark);
+  color: var(--w27-white);
+}
+
+html body.nm .w27-tag.w27-tag-sky {
+  background: var(--w27-sky);
+  color: var(--w27-ink);
+}
+
+html body.nm .w27-tag.w27-tag-coral {
+  background: var(--w27-coral);
+  color: var(--w27-ink);
+}
+
+html body.nm .w27-feat-body h3 {
+  margin: 0 0 12px 0 !important;
+  font: 800 clamp(22px, 2.4vw, 30px)/1.18 "Schibsted Grotesk", system-ui, sans-serif !important;
+  color: var(--w27-ink) !important;
+  text-wrap: balance;
+}
+
+html body.nm .w27-feat-body p {
+  margin: 0 0 20px 0 !important;
+  font: 400 16px/1.6 "Schibsted Grotesk", system-ui, sans-serif;
+  color: var(--w27-muted);
+  text-wrap: pretty;
+}
+
+/* ---------- Symmetrical 2-Column Card Grids ---------- */
+html body.nm .w27-grid-2 {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 24px;
+  align-items: stretch;
+}
+
+@media (min-width: 768px) {
+  html body.nm .w27-grid-2 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+html body.nm .w27-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  background: var(--w27-white);
+  border: 2px solid var(--w27-ink);
+  padding: 24px;
+  box-sizing: border-box;
+}
+
+html body.nm .w27-card-num {
+  margin: 0 0 10px 0 !important;
+  font: 700 12px/1.2 "Martian Mono", monospace;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--w27-magenta-txt);
+}
+
+html body.nm .w27-card h3 {
+  margin: 0 0 12px 0 !important;
+  font: 800 21px/1.22 "Schibsted Grotesk", system-ui, sans-serif !important;
+  color: var(--w27-ink) !important;
+  text-wrap: balance;
+}
+
+html body.nm .w27-card p {
+  margin: 0 0 20px 0 !important;
+  font: 400 16px/1.58 "Schibsted Grotesk", system-ui, sans-serif;
+  color: var(--w27-muted);
+  text-wrap: pretty;
+}
+
+html body.nm .w27-card-foot {
+  margin-top: auto;
+  padding-top: 16px;
+  border-top: 1px solid var(--w27-border);
+  font: 700 13px/1.3 "Martian Mono", monospace;
+  color: var(--w27-coral-txt);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+/* ---------- War Story Reading Column & Playbook ---------- */
+html body.nm .w27-prose {
+  max-width: 72ch;
+}
+
+html body.nm .w27-prose p {
+  margin: 0 0 20px 0 !important;
+  font: 400 18px/1.68 "Schibsted Grotesk", system-ui, sans-serif;
+  color: var(--w27-ink);
+  text-wrap: pretty;
+}
+
+html body.nm .w27-prose p.w27-lead-p {
+  font-size: 21px;
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+html body.nm .w27-prose blockquote {
+  margin: 32px 0 !important;
+  padding: 20px 24px;
+  background: var(--w27-paper);
+  border-left: 5px solid var(--w27-magenta-txt);
+  font: 700 20px/1.45 "Schibsted Grotesk", system-ui, sans-serif;
+  color: var(--w27-ink);
+}
+
+html body.nm .w27-playbook {
+  margin-top: 40px;
+  padding: 28px;
+  background: var(--w27-paper);
+  border: 2px solid var(--w27-ink);
+  border-top: 6px solid var(--w27-magenta);
+}
+
+html body.nm .w27-playbook h2 {
+  margin: 0 0 20px 0 !important;
+  font: 800 24px/1.2 "Schibsted Grotesk", system-ui, sans-serif !important;
+}
+
+html body.nm .w27-playbook-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 20px;
+  align-items: stretch;
+}
+
+@media (min-width: 768px) {
+  html body.nm .w27-playbook-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+html body.nm .w27-step {
+  background: var(--w27-white);
+  border: 1px solid var(--w27-border);
+  padding: 20px;
+  box-sizing: border-box;
+}
+
+html body.nm .w27-step-n {
+  margin: 0 0 8px 0 !important;
+  font: 700 12px/1.2 "Martian Mono", monospace;
+  color: var(--w27-magenta-txt);
+  letter-spacing: 0.1em;
+}
+
+html body.nm .w27-step h3 {
+  margin: 0 0 8px 0 !important;
+  font: 800 17px/1.3 "Schibsted Grotesk", system-ui, sans-serif !important;
+  color: var(--w27-ink) !important;
+}
+
+html body.nm .w27-step p {
+  margin: 0 !important;
+  font: 400 15px/1.55 "Schibsted Grotesk", system-ui, sans-serif !important;
+  color: var(--w27-muted) !important;
+}
+
+/* ---------- CTA Banner (Dark Surface) ---------- */
+html body.nm .w27-cta-band {
+  background: var(--w27-dark);
+  color: var(--w27-white);
+  padding-top: var(--R, 64px) !important;
+  padding-bottom: var(--R, 64px) !important;
+  padding-left: max(var(--edge, var(--E, 16px)), env(safe-area-inset-left, 0px)) !important;
+  padding-right: max(var(--edge, var(--E, 16px)), env(safe-area-inset-right, 0px)) !important;
+  border-top: 4px solid var(--w27-magenta);
+}
+
+html body.nm .w27-cta-band h2 {
+  margin: 0 0 var(--HB, 16px) 0 !important;
+  color: var(--w27-white) !important;
+  font: 800 clamp(26px, 3vw, 36px)/1.14 "Schibsted Grotesk", system-ui, sans-serif !important;
+  text-wrap: balance;
+}
+
+html body.nm .w27-cta-band p {
+  margin: 0 0 24px 0 !important;
+  color: var(--w27-dark-muted) !important;
+  font: 400 17px/1.55 "Schibsted Grotesk", system-ui, sans-serif;
+  max-width: 58ch;
+}
+
+/* Keep writing.html wrap rhythm clean after dark hero */
+html body.nm.pg-writing main > .wrap:first-of-type {
+  padding-top: var(--R, 64px) !important;
+}
+html body.nm.pg-writing main > .wrap:first-of-type > section:first-child {
+  padding-top: 0 !important;
+  margin-top: 0 !important;
+}
+
+/* Homepage: ensure first section after dark hero has R top padding */
+html body.nm.pg-index main > section.w27-section {
+  border-bottom: 1px solid var(--w27-border);
+}
+
+@media (max-width: 600px) {
+  html body.nm .w27-hero-btns {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  html body.nm .w27-hero-btns a {
+    width: 100%;
+  }
+}
+
+/* ---------- 2027 Polish Fixes: Header Nav Spacing (10 items fit cleanly inside 1072px), Breadcrumb Block, Zero-Gold Spectrum ---------- */
+/* Single-row header only from 1100px; 768-1099 keeps the site's own two-row header (brand + CTA, nav row scrolls). */
+@media (min-width: 1100px) {
+  html body.nm header {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    flex-wrap: nowrap !important;
+    gap: 12px !important;
+  }
+  html body.nm header .brand {
+    flex: 0 0 auto !important;
+    white-space: nowrap !important;
+    font-size: 17px !important;
+    margin-right: 4px !important;
+  }
+  html body.nm header nav {
+    flex: 1 1 auto !important;
+    display: flex !important;
+    justify-content: center !important;
+    align-items: center !important;
+    gap: 6px 8px !important;
+    flex-wrap: nowrap !important;
+    min-width: 0 !important;
+    overflow: visible !important;
+  }
+  html body.nm header nav a {
+    white-space: nowrap !important;
+    font-size: 12px !important;
+    letter-spacing: 0.01em !important;
+    padding: 8px 5px !important;
+  }
+  html body.nm header .hcta {
+    flex: 0 0 auto !important;
+    white-space: nowrap !important;
+    font-size: 12.5px !important;
+    padding: 10px 14px !important;
+  }
+}
+
+/* Stack breadcrumb cleanly above eyebrow */
+html body.nm .w27-back {
+  display: inline-flex !important;
+  margin-bottom: 14px !important;
+}
+html body.nm .w27-eyebrow {
+  display: block !important;
+}
+
+/* Zero-gold 2027 brand spectrum bar everywhere (Sky, Magenta, Violet, Coral only) */
+html body.nm::before,
+html body.nm header::before,
+html body.nm footer::before,
+html body.nm .w27-hero::after,
+html body.nm [data-w27]::after,
+html body.nm section.ihero::after,
+html body.nm .w27-hero h1::after,
+html body.nm [data-w27] h1::after,
+html body.nm header nav a[aria-current]::after {
+  background: linear-gradient(90deg, #8FB0E0 0 25%, #B5237F 25% 50%, #A08FE6 50% 75%, #EA6259 75% 100%) !important;
+}
+
+/* ---------- site-gates fixes (Dec 22) ---------- */
+/* Home rhythm: the featured War Story band is followed by a new surface, so it keeps R below (home zeroes section bottoms). */
+html body.nm.pg-index main > section.w27-section.w27-paper:not(#\#) { padding-bottom: var(--R, 64px) !important; }
+/* Tag rows: one column on phones (no ragged 2 + 1), one row from tablet. */
+@media (max-width: 600px) {
+  html body.nm .w27-tags { flex-direction: column; align-items: flex-start; }
+}

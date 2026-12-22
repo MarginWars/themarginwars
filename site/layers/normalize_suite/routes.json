@@ -642,5 +642,19 @@
     "family": "core",
     "controls": 1,
     "links": 19
+  },
+  {
+    "file": "war-stories/index.html",
+    "route": "/war-stories/",
+    "family": "war-stories",
+    "controls": 0,
+    "links": 23
+  },
+  {
+    "file": "war-stories/when-the-rail-roadmap-slips.html",
+    "route": "/war-stories/when-the-rail-roadmap-slips",
+    "family": "war-stories",
+    "controls": 0,
+    "links": 21
   }
 ]
