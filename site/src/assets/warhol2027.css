@@ -560,7 +560,8 @@ html body.nm.pg-index main > section.w27-section {
 }
 
 /* ---------- 2027 Polish Fixes: Header Nav Spacing (10 items fit cleanly inside 1072px), Breadcrumb Block, Zero-Gold Spectrum ---------- */
-@media (min-width: 1024px) {
+/* Single-row header only from 1100px; 768-1099 keeps the site's own two-row header (brand + CTA, nav row scrolls). */
+@media (min-width: 1100px) {
   html body.nm header {
     display: flex !important;
     align-items: center !important;
@@ -618,4 +619,12 @@ html body.nm .w27-hero h1::after,
 html body.nm [data-w27] h1::after,
 html body.nm header nav a[aria-current]::after {
   background: linear-gradient(90deg, #8FB0E0 0 25%, #B5237F 25% 50%, #A08FE6 50% 75%, #EA6259 75% 100%) !important;
+}
+
+/* ---------- site-gates fixes (Dec 22) ---------- */
+/* Home rhythm: the featured War Story band is followed by a new surface, so it keeps R below (home zeroes section bottoms). */
+html body.nm.pg-index main > section.w27-section.w27-paper:not(#\#) { padding-bottom: var(--R, 64px) !important; }
+/* Tag rows: one column on phones (no ragged 2 + 1), one row from tablet. */
+@media (max-width: 600px) {
+  html body.nm .w27-tags { flex-direction: column; align-items: flex-start; }
 }

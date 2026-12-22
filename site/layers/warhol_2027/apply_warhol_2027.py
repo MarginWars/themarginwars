@@ -508,3 +508,17 @@ if not kp.exists() or kp.read_text() != payload:
     kp.write_text(payload)
 
 print("warhol_2027: applied cleanly")
+
+# Register the new War Stories routes so the browser gates (routes.json) cover them.
+import json as _json
+_rp = H / "routes.json"
+if not _rp.exists():
+    _rp = H.parent / "normalize_suite" / "routes.json"
+_routes = _json.loads(_rp.read_text())
+_known = {r["file"] for r in _routes}
+for _rel in ("war-stories/index.html", "war-stories/when-the-rail-roadmap-slips.html"):
+    if _rel not in _known:
+        _s = BeautifulSoup((ROOT / _rel).read_text(), "html.parser")
+        _routes.append({"file": _rel, "route": "/" + (_rel[:-10] if _rel.endswith("index.html") else _rel[:-5]), "family": "war-stories", "controls": len(_s.select("button,input,select,summary")), "links": len(_s.select("a[href]"))})
+_routes.sort(key=lambda r: r["file"])
+_rp.write_text(_json.dumps(_routes, indent=2))
