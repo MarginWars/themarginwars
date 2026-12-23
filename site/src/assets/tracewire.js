@@ -17,17 +17,17 @@ if(today<first&&!PREV){
  root.innerHTML='<div class="rt-lock"><p class="rt-k">Launching soon</p><h2>The first board drops '+nice(first)+'</h2><p>A new board every day at midnight PT. Same board for everyone.</p><p class="rt-cd" aria-live="polite"></p></div>';
  var cd=root.querySelector('.rt-cd'),T=Date.parse(first+'T08:00:00Z');
  (function tick(){var s=(T-Date.now())/1000;if(s<=0){location.reload();return}cd.textContent=Math.floor(s/86400)+'d '+Math.floor(s%86400/3600)+'h '+Math.floor(s%3600/60)+'m';setTimeout(tick,30000)})();return}
-var idx=0;for(var i=0;i<B.length;i++)if(B[i].date<=today)idx=i;if(!PREV&&today>B[B.length-1].date){root.innerHTML='<div class="rt-lock"><p class="rt-k">Between boards</p><h2>The next board is coming</h2><p>New Tracewire boards are on the way. Play the <a class="nm-inline" href="daily.html">Daily</a> while you wait.</p></div>';return}
-if(PREV&&Q.get('b')){idx=Math.min(B.length-1,Math.max(0,(+Q.get('b')||1)-1))}else if(PREV&&today<first)idx=0;
-var b=B[idx],N=b.size,G=b.grid,W=b.words.slice().sort(function(x,y){return b.solution[y].length-b.solution[x].length||(x<y?-1:1)});
-var key=b.date,st=ls('s_'+key)||{found:[],hints:0,t:0,done:false,rev:{}};st.rev=st.rev||{};
+var idx=0,last=B[B.length-1].date;for(var i=0;i<B.length;i++)if(B[i].date<=today)idx=i;if(today>last){var days=Math.round((Date.parse(today+'T12:00:00Z')-Date.parse(last+'T12:00:00Z'))/864e5);idx=(days-1)%B.length}
+var pvB=PREV&&Q.get('b');if(pvB){idx=Math.min(B.length-1,Math.max(0,(+Q.get('b')||1)-1))}else if(PREV&&today<first)idx=0;
+var b=B[idx],playDate=(pvB||(PREV&&today<first))?b.date:today,N=b.size,G=b.grid,W=b.words.slice().sort(function(x,y){return b.solution[y].length-b.solution[x].length||(x<y?-1:1)});
+var key=playDate,st=ls('s_'+key)||{found:[],hints:0,t:0,done:false,rev:{}};st.rev=st.rev||{};
 var colorOf={};W.forEach(function(w,i){colorOf[w]=COL[i%COL.length]});
 function cid(r,c){return r+','+c}
 var owner={};W.forEach(function(w){b.solution[w].forEach(function(p){owner[cid(p[0],p[1])]=w})});
 /* UI */
 root.innerHTML='';
 var top=el('div','rt-top');
-top.innerHTML='<div class="rt-meta"><span class="rt-no">No. '+b.no+'</span><span class="rt-day">'+nice(b.date)+' &middot; '+N+'&times;'+N+'</span></div><h2 class="rt-title">'+esc(b.title)+'</h2><div class="rt-stats"><span class="rt-time" aria-label="Time">0:00</span><span class="rt-h" aria-label="Hints used">Hints 0</span><span class="rt-strk"></span></div>';
+top.innerHTML='<div class="rt-meta"><span class="rt-no">No. '+b.no+'</span><span class="rt-day">'+nice(playDate)+' &middot; '+N+'&times;'+N+'</span></div><h2 class="rt-title">'+esc(b.title)+'</h2><div class="rt-stats"><span class="rt-time" aria-label="Time">0:00</span><span class="rt-h" aria-label="Hints used">Hints 0</span><span class="rt-strk"></span></div>';
 root.appendChild(top);
 if(PREV){var pk=el('div','rt-pick');var sel='<label>Preview board <select>';B.forEach(function(x,i){sel+='<option value="'+(i+1)+'"'+(i===idx?' selected':'')+'>'+x.no+' &middot; '+nice(x.date)+' &middot; '+x.size+'x'+x.size+'</option>'});pk.innerHTML=sel+'</select></label>';pk.querySelector('select').onchange=function(){Q.set('b',this.value);location.search=Q.toString()};root.insertBefore(pk,top)}
 var stage=el('div','rt-stage');stage.style.setProperty('--n',N);var board=el('div','rt-board');board.style.setProperty('--n',N);board.setAttribute('role','grid');board.setAttribute('aria-label','Letter grid');
@@ -75,11 +75,11 @@ tools.addEventListener('click',function(e){var a=e.target.closest('button');if(!
  path=[];save();renderSlots();paint();if(st.found.length===W.length)win()});
 d.addEventListener('keydown',function(e){if(e.key==='Escape'&&path.length){path=[];paint()}});
 addEventListener('resize',function(){draw()});
-function streak(){if(PREV||b.date!==today)return ls('streak')||{n:0,best:0};var s=ls('streak')||{n:0,best:0,last:''};if(s.last===today)return s;var y=new Date(Date.parse(today+'T12:00:00Z')-864e5).toISOString().slice(0,10);s.n=s.last===y?s.n+1:1;s.best=Math.max(s.best,s.n);s.last=today;ls('streak',s);return s}
+function streak(){if(PREV||playDate!==today)return ls('streak')||{n:0,best:0};var s=ls('streak')||{n:0,best:0,last:''};if(s.last===today)return s;var y=new Date(Date.parse(today+'T12:00:00Z')-864e5).toISOString().slice(0,10);s.n=s.last===y?s.n+1:1;s.best=Math.max(s.best,s.n);s.last=today;ls('streak',s);return s}
 function shareText(){var sq={'#2F6FDE':'\uD83D\uDFE6','#0E9F7E':'\uD83D\uDFE9','#E07A1F':'\uD83D\uDFE7','#7A4CD9':'\uD83D\uDFEA','#C9A227':'\uD83D\uDFE8','#1F8FB3':'\uD83D\uDFE6','#5B8C2A':'\uD83D\uDFE9','#3D4A5C':'\u2B1B'};var row=W.map(function(w){return sq[colorOf[w]]}).join('');return 'Tracewire No. '+b.no+' ('+b.size+'x'+b.size+')\n'+row+'\n\u23F1 '+fmt(st.t)+' \u00B7 \uD83D\uDCA1 '+st.hints+(st.hints?' hints':' hints, clean run')+'\nPayments people: can you trace it faster?'}
 function base(){return location.protocol==='file:'?'https://review.themarginwars.pages.dev/':location.origin+location.pathname.replace(/[^/]*$/,'')}
 function cardImg(){var c=d.createElement('canvas');c.width=1200;c.height=627;var x=c.getContext('2d');var g=x.createLinearGradient(0,0,1200,627);g.addColorStop(0,'#8A1A61');g.addColorStop(1,'#B5237F');x.fillStyle=g;x.fillRect(0,0,1200,627);
- x.fillStyle='#fff';x.font='900 88px "Big Shoulders Display", sans-serif';x.fillText('TRACEWIRE',64,130);x.font='700 30px Archivo, sans-serif';x.globalAlpha=.85;x.fillText('No. '+b.no+'  \u00B7  '+nice(b.date)+'  \u00B7  '+b.size+'\u00D7'+b.size,64,180);x.globalAlpha=1;
+ x.fillStyle='#fff';x.font='900 88px "Big Shoulders Display", sans-serif';x.fillText('TRACEWIRE',64,130);x.font='700 30px Archivo, sans-serif';x.globalAlpha=.85;x.fillText('No. '+b.no+'  \u00B7  '+nice(playDate)+'  \u00B7  '+b.size+'\u00D7'+b.size,64,180);x.globalAlpha=1;
  x.font='900 150px "Big Shoulders Display", sans-serif';x.fillText(fmt(st.t),64,380);x.font='700 34px Archivo, sans-serif';x.fillText(st.hints?st.hints+(st.hints>1?' hints':' hint'):'No hints. Clean run.',64,440);
  x.font='800 30px Archivo, sans-serif';x.fillText('Payments people: can you trace it faster?',64,560);
  var S=Math.min(64,420/N),ox=1200-64-S*N,oy=(627-S*N)/2;x.fillStyle='rgba(255,255,255,.12)';x.beginPath();x.roundRect?x.roundRect(ox-14,oy-14,S*N+28,S*N+28,22):x.rect(ox-14,oy-14,S*N+28,S*N+28);x.fill();
@@ -100,5 +100,5 @@ function win(){st.done=true;clearInterval(timer);timer=null;save();var s=streak(
 var sk=ls('streak');if(sk&&sk.n)top.querySelector('.rt-strk').textContent='Streak '+sk.n;
 renderSlots();paint();top.querySelector('.rt-time').textContent=fmt(st.t);
 if(st.done){root.classList.add('solved');win()}
-window.RT={board:b,solve:function(){return b.solution},state:st};
+window.RT={board:b,date:playDate,solve:function(){return b.solution},state:st};
 })();
