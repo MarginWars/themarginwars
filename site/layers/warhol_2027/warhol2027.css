@@ -628,3 +628,8 @@ html body.nm.pg-index main > section.w27-section.w27-paper:not(#\#) { padding-bo
 @media (max-width: 600px) {
   html body.nm .w27-tags { flex-direction: column; align-items: flex-start; }
 }
+/* Featured card goes 2-column at 820px, which narrows the body so the 3 tags wrap 2 + 1 until 904px
+   (iPad Pro 11 portrait 834, phone landscape 844). Stack them there, as on phones. */
+@media (min-width: 820px) and (max-width: 903px) {
+  html body.nm .w27-tags { flex-direction: column; align-items: flex-start; }
+}
